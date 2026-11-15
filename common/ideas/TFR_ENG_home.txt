@@ -1,0 +1,23 @@
+# TFR UK focus tree rework - part home (v3 round 4)
+# Round 4 (A30): the Anti-Aircraft Command idea is deleted (a permanent bonus the original never had).
+
+ideas = {
+	country = {
+		# round 9 (contract r9): the SIS stability spirit (a second stability source, rule 7) and the generic Secret
+		# Weapons spirit are gone. Pass 2 (addendum B2): the five-stage home spirit is gone too; research sharing and
+		# special-project speed are economy-spirit rows, the other stage lines belong to the cabinet (B1).
+
+		# round 9: the part's one timed idea (contract s3: 365 days); pass 2 (addendum B1): only the keys B1 gives
+		# home, civilian construction and efficiency growth (military construction is the economy timed idea's)
+		ENG_home_defence_programme = {
+			picture = generic_production_bonus
+			allowed = { original_tag = ENG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+	}
+}

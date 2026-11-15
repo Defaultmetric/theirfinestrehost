@@ -194,6 +194,103 @@ allies_armored_tank_organization_generic = {
 			production_efficiency_gain_factor = 0.05
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part land): British traits
+	add_trait = {
+		token = ENG_mio_trait_infantry_tanks
+		name = ENG_mio_trait_infantry_tanks
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_armor
+		special_trait_background = yes
+
+		position = { x = 5 y = 2 }
+		relative_position_id = axis_armored_mio_trait_thick_armor
+		any_parent = { axis_armored_mio_trait_thick_armor axis_armored_mio_trait_new_armor_types }
+		mutually_exclusive = { ENG_mio_trait_cruiser_tanks }
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_set_piece_battle
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_colossal_cracks
+			}
+		}
+
+		limit_to_equipment_type = { heavy_tank_chassis }
+
+		equipment_bonus = {
+			armor_value = 0.03
+			defense = 0.04
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_cruiser_tanks
+		name = ENG_mio_trait_cruiser_tanks
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_engine
+		special_trait_background = yes
+
+		position = { x = 5 y = 2 }
+		relative_position_id = axis_armored_mio_trait_thick_armor
+		any_parent = { axis_armored_mio_trait_thick_armor axis_armored_mio_trait_new_armor_types }
+		mutually_exclusive = { ENG_mio_trait_infantry_tanks }
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_mobile_division
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_armoured_division
+			}
+		}
+
+		limit_to_equipment_type = { medium_tank_chassis }
+
+		equipment_bonus = {
+			maximum_speed = 0.04
+			breakthrough = 0.03
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_gunnery_school
+		name = ENG_mio_trait_gunnery_school
+		icon = GFX_generic_mio_department_icon_tank_general_weapons
+		special_trait_background = yes
+
+		position = { x = 5 y = 1 }
+		relative_position_id = axis_armored_mio_trait_thick_armor
+		any_parent = { axis_armored_mio_trait_thick_armor axis_armored_mio_trait_new_armor_types }
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_tank_focus
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_royal_armoured_corps
+			}
+		}
+
+		equipment_bonus = {
+			hard_attack = 0.04
+			ap_attack = 0.03
+		}
+	}
 }
 
 

@@ -286,7 +286,7 @@ ENG_crewe_works_organization = {
 
 		available = {
 			FROM = {
-				has_completed_focus = shadow_scheme_focus
+				has_completed_focus = ENG_the_railway_workshops
 			}
 		}
 
@@ -452,6 +452,48 @@ ENG_harland_wolff_organization = {
 			lg_armor_piercing = 0.05
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part navy): British traits
+	add_trait = {
+		token = ENG_mio_trait_armoured_flight_decks
+		name = ENG_mio_trait_armoured_flight_decks
+		icon = GFX_generic_mio_department_icon_ship_carrier_armor
+		special_trait_background = yes
+
+		position = { x=3 y=0 }
+		relative_position_id = generic_mio_trait_long_range_cruising
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_the_inskip_award } }
+
+		limit_to_equipment_type = { mio_cat_eq_all_carrier }
+
+		equipment_bonus = {
+			armor_value = 0.05
+			max_strength = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_carrier_aa_directors
+		name = ENG_mio_trait_carrier_aa_directors
+		icon = GFX_generic_mio_department_icon_ship_carrier_weapons
+		special_trait_background = yes
+
+		position = { x=0 y=2 }
+		relative_position_id = ENG_mio_trait_armoured_flight_decks
+		any_parent = { ENG_mio_trait_armoured_flight_decks }
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_strike_from_the_sea } }
+
+		limit_to_equipment_type = { mio_cat_eq_all_carrier }
+
+		equipment_bonus = {
+			anti_air_attack = 0.05
+			max_strength = 0.05
+		}
+	}
 }
 
 
@@ -531,6 +573,68 @@ ENG_cammell_laird_organization = {
 			lg_armor_piercing = 0.05
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part navy): British traits
+	add_trait = {
+		token = ENG_mio_trait_whale_island_drill
+		name = ENG_mio_trait_whale_island_drill
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_weapons
+		special_trait_background = yes
+
+		position = { x=3 y=0 }
+		relative_position_id = generic_mio_trait_external_armor_belt
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_whale_island_gunnery_school } }
+
+		limit_to_equipment_type = { capital_ship }
+
+		equipment_bonus = {
+			hg_attack = 0.05
+			hg_armor_piercing = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_all_or_nothing_armour
+		name = ENG_mio_trait_all_or_nothing_armour
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_armor
+		special_trait_background = yes
+
+		position = { x=0 y=2 }
+		relative_position_id = ENG_mio_trait_whale_island_drill
+		any_parent = { ENG_mio_trait_whale_island_drill }
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_the_line_of_battle } }
+
+		limit_to_equipment_type = { capital_ship }
+
+		equipment_bonus = {
+			armor_value = 0.05
+			max_strength = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_hacs_directors
+		name = ENG_mio_trait_hacs_directors
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_weapons
+		special_trait_background = yes
+
+		position = { x=0 y=2 }
+		relative_position_id = ENG_mio_trait_all_or_nothing_armour
+		any_parent = { ENG_mio_trait_all_or_nothing_armour }
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_fleet_air_defence } }
+
+		limit_to_equipment_type = { capital_ship }
+
+		equipment_bonus = {
+			anti_air_attack = 0.10
+		}
+	}
 }
 
 ENG_yarrow_shipbuilders_organization = {
@@ -572,6 +676,44 @@ ENG_yarrow_shipbuilders_organization = {
 				#is_in_faction_with = ENG
 				NOT = { has_completed_focus = BUL_nationalization }
 			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part navy): British traits
+	add_trait = {
+		token = ENG_mio_trait_asdic_sets
+		name = ENG_mio_trait_asdic_sets
+		icon = GFX_generic_mio_trait_icon_sub_detection
+		special_trait_background = yes
+
+		position = { x=2 y=0 }
+		relative_position_id = generic_mio_trait_submarine_hunters
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_a_s_warfare } }
+
+		equipment_bonus = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_hedgehog_projectors
+		name = ENG_mio_trait_hedgehog_projectors
+		icon = GFX_generic_mio_trait_icon_sub_attack
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = ENG_mio_trait_asdic_sets
+		any_parent = { ENG_mio_trait_asdic_sets }
+
+		visible = { FROM = { original_tag = ENG } }
+		available = { FROM = { has_completed_focus = ENG_anti_submarine_training_school } }
+
+		equipment_bonus = {
+			sub_attack = 0.05
+			sub_detection = 0.05
 		}
 	}
 }
@@ -714,6 +856,27 @@ ENG_supermarine_organization = {
 			air_defence = 0.1	
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part air): British traits
+	add_trait = {
+		token = ENG_mio_trait_spitfire_production
+		name = ENG_mio_trait_spitfire_production
+		icon = GFX_generic_mio_trait_icon_air_agility
+		special_trait_background = yes
+
+		position = { x=1 y=4 }
+		relative_position_id = generic_mio_trait_fabric_skin
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_their_finest_hour } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_light_fighter }
+
+		equipment_bonus = {
+			air_agility = 0.05
+			air_defence = 0.05
+		}
+	}
 }
 
 ENG_hawker_organization = {
@@ -724,6 +887,27 @@ ENG_hawker_organization = {
 			tag = ENG
 		}
 		has_dlc = "Arms Against Tyranny"
+	}
+
+	# TFR_ENG_REWORK v3 (part air): British traits
+	add_trait = {
+		token = ENG_mio_trait_rocket_projectiles
+		name = ENG_mio_trait_rocket_projectiles
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		special_trait_background = yes
+
+		position = { x=0 y=4 }
+		relative_position_id = generic_mio_trait_selectional_construction
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_close_support_wings } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_light_cas }
+
+		equipment_bonus = {
+			air_ground_attack = 0.1
+			maximum_speed = -0.05
+		}
 	}
 }
 
@@ -754,6 +938,46 @@ ENG_de_havilland_organization = {
 			FROM = {
 				has_completed_focus = NOR_invite_transnational_manufacturers
 			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part air): British traits
+	add_trait = {
+		token = ENG_mio_trait_wooden_wonder
+		name = ENG_mio_trait_wooden_wonder
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+
+		position = { x=-1 y=2 }
+		relative_position_id = generic_mio_trait_narrow_build
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_the_mosquito } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_tactical_bomber }
+
+		equipment_bonus = {
+			maximum_speed = 0.1
+			reliability = -0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_low_level_precision
+		name = ENG_mio_trait_low_level_precision
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		special_trait_background = yes
+
+		position = { x=-1 y=4 }
+		relative_position_id = generic_mio_trait_narrow_build
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_the_mosquito } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_tactical_bomber }
+
+		equipment_bonus = {
+			air_ground_attack = 0.1
 		}
 	}
 }
@@ -821,6 +1045,27 @@ ENG_fairey_aviation_organization = {
 			}
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part air): British traits
+	add_trait = {
+		token = ENG_mio_trait_torpedo_strike_training
+		name = ENG_mio_trait_torpedo_strike_training
+		icon = GFX_generic_mio_trait_icon_naval_strike_attack
+		special_trait_background = yes
+
+		position = { x=-4 y=4 }
+		relative_position_id = generic_mio_trait_navigation_equipment
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_coastal_strike_wings } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_light_nav }
+
+		equipment_bonus = {
+			naval_strike_attack = 0.05
+			naval_strike_targetting = 0.05
+		}
+	}
 }
 
 ENG_avro_organization = {
@@ -850,6 +1095,47 @@ ENG_avro_organization = {
 					has_country_flag = has_avro_mio_flag
 				}
 			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part air): British traits
+	add_trait = {
+		token = ENG_mio_trait_lancaster_bomb_bay
+		name = ENG_mio_trait_lancaster_bomb_bay
+		icon = GFX_generic_mio_trait_icon_strategic_attack
+		special_trait_background = yes
+
+		position = { x=-2 y=0 }
+		relative_position_id = generic_mio_trait_reinforced_frames
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = ENG_the_heavy_bomber_programme } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_strategic_bomber }
+
+		equipment_bonus = {
+			air_bombing = 0.1
+			maximum_speed = -0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_power_operated_turrets
+		name = ENG_mio_trait_power_operated_turrets
+		icon = GFX_generic_mio_trait_icon_air_defence
+		special_trait_background = yes
+
+		position = { x=-2 y=4 }
+		relative_position_id = generic_mio_trait_reinforced_frames
+
+		visible = { owner = { original_tag = ENG } }
+		available = { owner = { has_completed_focus = bomber_command_focus } }
+
+		limit_to_equipment_type = { mio_cat_eq_only_strategic_bomber }
+
+		equipment_bonus = {
+			air_attack = 0.05
+			air_defence = 0.05
 		}
 	}
 }
@@ -942,6 +1228,38 @@ ENG_rsaf_enfield_organization = {
 			ap_attack = 0.05
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part land): British traits
+	add_trait = {
+		token = ENG_mio_trait_bren_gun
+		name = ENG_mio_trait_bren_gun
+		icon = GFX_generic_mio_trait_icon_defense
+		special_trait_background = yes
+
+		position = { x = 2 y = 0 }
+		relative_position_id = generic_mio_trait_heavy_anti_armor_ammunition
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_royal_artillery
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_bren_gun
+			}
+		}
+
+		limit_to_equipment_type = { infantry_equipment }
+
+		equipment_bonus = {
+			defense = 0.03
+			soft_attack = 0.025
+		}
+	}
 }
 
 ENG_vauxhall_automotive_organization = {
@@ -1012,6 +1330,67 @@ ENG_vauxhall_automotive_organization = {
 			maximum_speed = 0.05
 		}
 	}
+
+	# TFR_ENG_REWORK v3 (part land): British traits
+	add_trait = {
+		token = ENG_mio_trait_motor_battalions
+		name = ENG_mio_trait_motor_battalions
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+
+		position = { x = 2 y = 0 }
+		relative_position_id = generic_mio_trait_closed_chassi
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_hore_belisha_reforms
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_mobile_division
+			}
+		}
+
+		limit_to_equipment_type = { motorized_equipment mechanized_equipment }
+
+		equipment_bonus = {
+			maximum_speed = 0.03
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_universal_carrier
+		name = ENG_mio_trait_universal_carrier
+		icon = GFX_generic_mio_trait_icon_armor_value
+		special_trait_background = yes
+
+		position = { x = 2 y = 1 }
+		relative_position_id = generic_mio_trait_closed_chassi
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_motorized_focus
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_universal_carrier
+			}
+		}
+
+		limit_to_equipment_type = { mechanized_equipment }
+
+		equipment_bonus = {
+			hardness = 0.05
+		}
+	}
 }
 
 ENG_royal_arsenal_organization = {
@@ -1053,6 +1432,98 @@ ENG_royal_arsenal_organization = {
 			FROM = {
 				has_completed_focus = BALTIC_british_designers
 			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part land): British traits
+	add_trait = {
+		token = ENG_mio_trait_twenty_five_pounder
+		name = ENG_mio_trait_twenty_five_pounder
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		special_trait_background = yes
+
+		position = { x = 2 y = 0 }
+		relative_position_id = generic_mio_trait_big_guns
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_army_rearmament_focus
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_royal_artillery
+			}
+		}
+
+		limit_to_equipment_type = { artillery_equipment }
+
+		equipment_bonus = {
+			soft_attack = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_creeping_barrage
+		name = ENG_mio_trait_creeping_barrage
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		special_trait_background = yes
+
+		position = { x = 2 y = 1 }
+		relative_position_id = generic_mio_trait_big_guns
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_hore_belisha_reforms
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_set_piece_battle
+			}
+		}
+
+		limit_to_equipment_type = { artillery_equipment rocket_artillery_equipment }
+
+		equipment_bonus = {
+			breakthrough = 0.05
+		}
+	}
+
+	add_trait = {
+		token = ENG_mio_trait_seventeen_pounder
+		name = ENG_mio_trait_seventeen_pounder
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		special_trait_background = yes
+
+		position = { x = 2 y = 2 }
+		relative_position_id = generic_mio_trait_big_guns
+
+		visible = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_piat
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ENG
+				has_completed_focus = ENG_the_seventeen_pounder
+			}
+		}
+
+		limit_to_equipment_type = { anti_tank_equipment }
+
+		equipment_bonus = {
+			hard_attack = 0.05
+			ap_attack = 0.05
 		}
 	}
 }

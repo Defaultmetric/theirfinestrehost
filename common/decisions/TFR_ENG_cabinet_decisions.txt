@@ -1,0 +1,239 @@
+### Part cabinet (v3, round 4): Cabinet Directives (addendum A29), the War Cabinet's wartime use of political power.
+### Four timed directives of four kinds; one in force at a time (two after Bridges's Clarity of Purpose), 120 days
+### each, cost ENG_cabinet_directive_cost (100 PP, 75 with Bridges seated); the same directive is re-enabled
+### 180 days after it was taken. Available while at war with a major (decisions, A29; no date).
+
+ENG_cabinet_directives_category = {
+	ENG_directive_escorts = {
+		icon = GFX_decision_generic_merge_plant_ship
+		priority = 100
+		allowed = {
+			original_tag = ENG
+		}
+		visible = {
+			OR = {
+				has_country_flag = ENG_cabinet_formed
+				has_completed_focus = ENG_the_war_cabinet
+			}
+		}
+		available = {
+			has_war_with_major = yes
+			custom_trigger_tooltip = {
+				tooltip = ENG_cabinet_directive_slot_tt
+				OR = {
+					NOT = {
+						OR = {
+							has_idea = ENG_directive_escorts_idea
+							has_idea = ENG_directive_coast_defence_idea
+							has_idea = ENG_directive_fuel_idea
+							has_idea = ENG_directive_recruitment_idea
+						}
+					}
+					AND = {
+						has_country_flag = ENG_cabinet_two_directives
+						NOT = {
+							count_triggers = {
+								amount = 2
+								has_idea = ENG_directive_escorts_idea
+								has_idea = ENG_directive_coast_defence_idea
+								has_idea = ENG_directive_fuel_idea
+								has_idea = ENG_directive_recruitment_idea
+							}
+						}
+					}
+				}
+			}
+		}
+		cost = ENG_cabinet_directive_cost
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = ENG_directive_escorts_idea
+				days = 120
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_political_power > 200
+			}
+		}
+	}
+
+	ENG_directive_coast_defence = {
+		icon = GFX_decision_generic_army_support
+		priority = 99
+		allowed = {
+			original_tag = ENG
+		}
+		visible = {
+			OR = {
+				has_country_flag = ENG_cabinet_formed
+				has_completed_focus = ENG_the_war_cabinet
+			}
+		}
+		available = {
+			has_war_with_major = yes
+			custom_trigger_tooltip = {
+				tooltip = ENG_cabinet_directive_slot_tt
+				OR = {
+					NOT = {
+						OR = {
+							has_idea = ENG_directive_escorts_idea
+							has_idea = ENG_directive_coast_defence_idea
+							has_idea = ENG_directive_fuel_idea
+							has_idea = ENG_directive_recruitment_idea
+						}
+					}
+					AND = {
+						has_country_flag = ENG_cabinet_two_directives
+						NOT = {
+							count_triggers = {
+								amount = 2
+								has_idea = ENG_directive_escorts_idea
+								has_idea = ENG_directive_coast_defence_idea
+								has_idea = ENG_directive_fuel_idea
+								has_idea = ENG_directive_recruitment_idea
+							}
+						}
+					}
+				}
+			}
+		}
+		cost = ENG_cabinet_directive_cost
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = ENG_directive_coast_defence_idea
+				days = 120
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_political_power > 200
+			}
+		}
+	}
+
+	ENG_directive_fuel = {
+		icon = GFX_decision_generic_trucks
+		priority = 98
+		allowed = {
+			original_tag = ENG
+		}
+		visible = {
+			OR = {
+				has_country_flag = ENG_cabinet_formed
+				has_completed_focus = ENG_the_war_cabinet
+			}
+		}
+		available = {
+			has_war_with_major = yes
+			custom_trigger_tooltip = {
+				tooltip = ENG_cabinet_directive_slot_tt
+				OR = {
+					NOT = {
+						OR = {
+							has_idea = ENG_directive_escorts_idea
+							has_idea = ENG_directive_coast_defence_idea
+							has_idea = ENG_directive_fuel_idea
+							has_idea = ENG_directive_recruitment_idea
+						}
+					}
+					AND = {
+						has_country_flag = ENG_cabinet_two_directives
+						NOT = {
+							count_triggers = {
+								amount = 2
+								has_idea = ENG_directive_escorts_idea
+								has_idea = ENG_directive_coast_defence_idea
+								has_idea = ENG_directive_fuel_idea
+								has_idea = ENG_directive_recruitment_idea
+							}
+						}
+					}
+				}
+			}
+		}
+		cost = ENG_cabinet_directive_cost
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = ENG_directive_fuel_idea
+				days = 120
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_political_power > 200
+			}
+		}
+	}
+
+	ENG_directive_recruitment = {
+		icon = GFX_decision_generic_merge_plant_materiel
+		priority = 97
+		allowed = {
+			original_tag = ENG
+		}
+		visible = {
+			OR = {
+				has_country_flag = ENG_cabinet_formed
+				has_completed_focus = ENG_the_war_cabinet
+			}
+		}
+		available = {
+			has_war_with_major = yes
+			custom_trigger_tooltip = {
+				tooltip = ENG_cabinet_directive_slot_tt
+				OR = {
+					NOT = {
+						OR = {
+							has_idea = ENG_directive_escorts_idea
+							has_idea = ENG_directive_coast_defence_idea
+							has_idea = ENG_directive_fuel_idea
+							has_idea = ENG_directive_recruitment_idea
+						}
+					}
+					AND = {
+						has_country_flag = ENG_cabinet_two_directives
+						NOT = {
+							count_triggers = {
+								amount = 2
+								has_idea = ENG_directive_escorts_idea
+								has_idea = ENG_directive_coast_defence_idea
+								has_idea = ENG_directive_fuel_idea
+								has_idea = ENG_directive_recruitment_idea
+							}
+						}
+					}
+				}
+			}
+		}
+		cost = ENG_cabinet_directive_cost
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = ENG_directive_recruitment_idea
+				days = 120
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_political_power > 200
+			}
+		}
+	}
+
+}

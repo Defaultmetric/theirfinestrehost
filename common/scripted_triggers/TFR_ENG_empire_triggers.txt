@@ -1,0 +1,57 @@
+###########################################################################
+# TFR UK rework - part `empire` (version 3): Commonwealth investment by focuses, Britain Alone
+# Every trigger names ENG explicitly, so it works from any ROOT.
+###########################################################################
+
+# PUBLIC. Scope: the candidate country. A Commonwealth country whose chain is shown (CAN AST SAF, RAJ not in noAsia,
+# BRA only in noAsia) that exists, on EITHER Empire path (for the cabinet's Imperial Diplomacy, A29). D21: no
+# faction or capitulation test (the partner focuses apply whatever the partner's state).
+ENG_is_commonwealth_country = {
+	OR = {
+		tag = CAN
+		tag = AST
+		tag = SAF
+		AND = {
+			tag = RAJ
+			NOT = { has_global_flag = noAsia }
+		}
+		AND = {
+			tag = BRA
+			has_global_flag = noAsia
+		}
+	}
+	exists = yes
+	NOT = { tag = ENG }
+}
+
+# PUBLIC. Scope: the candidate country. The same, on the Partnership path only (exploit_stack #10: Clarity of
+# Purpose pays partners only on the Partnership path).
+ENG_is_investment_partner = {
+	ENG_is_commonwealth_country = yes
+	country_exists = ENG
+	ENG = { has_country_flag = ENG_partnership_chosen }
+}
+
+# Scope: partner. Its steps count towards the UK's obligations and the Commonwealth of Nations return.
+# D21: every step taken counts while the partner exists (no faction, capitulation or suspension test).
+ENG_partner_investment_active = {
+	exists = yes
+}
+
+# Scope: candidate. A dominion Britain Alone requisitions. D21: the same whoever controls it (no is_ai), whether or
+# not it is in the faction; no is_subject_of either, because the transfer (remove_building in its own controlled
+# state, offsite building for the UK) works on any country. Only existence is needed.
+ENG_is_requisition_candidate = {
+	OR = {
+		tag = CAN
+		tag = AST
+		tag = SAF
+		tag = RAJ
+	}
+	exists = yes
+}
+
+# Scope: subject. A requisition focus pays out now (D21: no capitulation test).
+ENG_can_be_requisitioned = {
+	ENG_is_requisition_candidate = yes
+}

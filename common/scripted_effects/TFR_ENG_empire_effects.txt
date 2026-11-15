@@ -1,0 +1,3450 @@
+###########################################################################
+# TFR UK rework - part `empire` (version 3 round 4)
+# Investment and requisition happen ONLY through focuses (no decisions).
+# Scopes are given per effect. Partner-scope effects never rely on ROOT; they name ENG explicitly.
+# Round 4 (addendum A31): every step builds in a fixed, named state; no claw-back from other countries and no
+# whole-map loop; Britain Alone touches every dominion alike (D21); the obligation is 0.005 consumer goods per step.
+###########################################################################
+
+
+ENG_inv_count_alive_CAN = {
+	set_temp_variable = { ENG_t_alive = ENG_inv_offsite_civ }
+	add_to_temp_variable = { ENG_t_alive = ENG_inv_offsite_mil }
+	every_owned_state = {
+		limit = { has_state_flag = ENG_inv_for_CAN }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_civ_here }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_mil_here }
+	}
+}
+
+ENG_inv_count_alive_AST = {
+	set_temp_variable = { ENG_t_alive = ENG_inv_offsite_civ }
+	add_to_temp_variable = { ENG_t_alive = ENG_inv_offsite_mil }
+	every_owned_state = {
+		limit = { has_state_flag = ENG_inv_for_AST }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_civ_here }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_mil_here }
+	}
+}
+
+ENG_inv_count_alive_SAF = {
+	set_temp_variable = { ENG_t_alive = ENG_inv_offsite_civ }
+	add_to_temp_variable = { ENG_t_alive = ENG_inv_offsite_mil }
+	every_owned_state = {
+		limit = { has_state_flag = ENG_inv_for_SAF }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_civ_here }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_mil_here }
+	}
+}
+
+ENG_inv_count_alive_RAJ = {
+	set_temp_variable = { ENG_t_alive = ENG_inv_offsite_civ }
+	add_to_temp_variable = { ENG_t_alive = ENG_inv_offsite_mil }
+	every_owned_state = {
+		limit = { has_state_flag = ENG_inv_for_RAJ }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_civ_here }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_mil_here }
+	}
+}
+
+ENG_inv_count_alive_BRA = {
+	set_temp_variable = { ENG_t_alive = ENG_inv_offsite_civ }
+	add_to_temp_variable = { ENG_t_alive = ENG_inv_offsite_mil }
+	every_owned_state = {
+		limit = { has_state_flag = ENG_inv_for_BRA }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_civ_here }
+		add_to_temp_variable = { ENG_t_alive = ENG_inv_mil_here }
+	}
+}
+
+# Scope: partner. Recomputes the British Investment spirit from the step count (no drift, no stacking):
+# +2% factory output and +3% construction speed per step, counted up to 5 steps; +5% factory output once the UK
+# has completed Commonwealth of Nations (flag, F15); research +10% once the UK has held the Imperial Conference
+# (flag, F16: also for a partner invested later). The role lines are added once by their focuses and never
+# recomputed. Puts back the role licence spirit if it is missing (D21: the spirit has no cancel any more).
+ENG_partner_refresh_investment_dm = {
+	set_variable = { ENG_inv_steps_capped = ENG_investment_level }
+	clamp_variable = { var = ENG_inv_steps_capped min = 0 max = 5 }
+	set_variable = { ENG_inv_factory_output = ENG_inv_steps_capped }
+	multiply_variable = { ENG_inv_factory_output = 0.02 }
+	set_variable = { ENG_inv_construction = ENG_inv_steps_capped }
+	multiply_variable = { ENG_inv_construction = 0.03 }
+	if = {
+		limit = {
+			check_variable = { ENG_investment_level > 0 }
+			country_exists = ENG
+			ENG = { has_country_flag = ENG_commonwealth_returns_active }
+		}
+		add_to_variable = { ENG_inv_factory_output = 0.05 }
+	}
+	if = {
+		limit = {
+			check_variable = { ENG_investment_level > 0 }
+			country_exists = ENG
+			ENG = { has_country_flag = ENG_imperial_conference_held }
+		}
+		set_variable = { ENG_inv_research = 0.1 }
+	}
+	if = {
+		limit = {
+			check_variable = { ENG_investment_level > 0 }
+			NOT = { has_dynamic_modifier = { modifier = ENG_british_investment_dm } }
+		}
+		add_dynamic_modifier = { modifier = ENG_british_investment_dm }
+	}
+	if = {
+		limit = {
+			has_country_flag = ENG_inv_role_armour
+			NOT = { has_idea = ENG_inv_armour_licences }
+		}
+		add_ideas = ENG_inv_armour_licences
+	}
+	if = {
+		limit = {
+			has_country_flag = ENG_inv_role_motor
+			NOT = { has_idea = ENG_inv_motor_licences }
+		}
+		add_ideas = ENG_inv_motor_licences
+	}
+	if = {
+		limit = {
+			has_country_flag = ENG_inv_role_commando
+			NOT = { has_idea = ENG_inv_commando_licences }
+		}
+		add_ideas = ENG_inv_commando_licences
+	}
+	if = {
+		limit = {
+			has_country_flag = ENG_inv_role_infantry
+			NOT = { has_idea = ENG_inv_infantry_licences }
+		}
+		add_ideas = ENG_inv_infantry_licences
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# Scope: partner. Show whether this adds the spirit or changes an existing investment.
+ENG_show_british_investment_header = {
+	if = {
+		limit = { check_variable = { ENG_investment_level > 0 } }
+		custom_effect_tooltip = ENG_modify_british_investment_tt
+	}
+	else = {
+		custom_effect_tooltip = ENG_add_british_investment_tt
+	}
+}
+
+# Scope: partner. Book-keeping shared by every step: count it, refresh the spirit, notify.
+ENG_inv_step_common = {
+	add_to_variable = { ENG_investment_level = 1 }
+	ENG_partner_refresh_investment_dm = yes
+	country_event = { id = tfr_eng_empire.1 hours = 6 }
+}
+
+ENG_show_obligation_step = {
+	if = {
+		limit = { NOT = { has_completed_focus = ENG_imperial_preference } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.005 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 8 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 7 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.003 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 6 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 5 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.003 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 4 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 3 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.003 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 2 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 1 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.003 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 0 } }
+		add_to_variable = { ENG_obl_consumer_goods = 0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { always = yes }
+		add_to_variable = { ENG_obl_consumer_goods = 0.003 tooltip = ENG_obl_consumer_goods_tt }
+	}
+}
+
+# The Commonwealth of Nations return follows the SURVIVING invested factories of active partners
+# (ENG_total_inv_buildings): offsite military factories, 2 at 10, 3 at 20, 4 at 30.
+# Below a threshold the factories above it are taken back; reaching it again pays them again.
+ENG_commonwealth_returns = {
+	set_temp_variable = { ENG_t_mil_target = 0 }
+	if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 9 } }
+		set_temp_variable = { ENG_t_mil_target = 2 }
+	}
+	if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 19 } }
+		set_temp_variable = { ENG_t_mil_target = 3 }
+	}
+	if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 29 } }
+		set_temp_variable = { ENG_t_mil_target = 4 }
+	}
+	while_loop_effect = {
+		limit = { check_variable = { ENG_cwn_mil_granted < ENG_t_mil_target } }
+		add_offsite_building = { type = arms_factory level = 1 }
+		add_to_variable = { ENG_cwn_mil_granted = 1 }
+	}
+	while_loop_effect = {
+		limit = { check_variable = { ENG_cwn_mil_granted > ENG_t_mil_target } }
+		add_offsite_building = { type = arms_factory level = -1 }
+		subtract_from_variable = { ENG_cwn_mil_granted = 1 }
+	}
+}
+
+
+
+###########################################################################
+# IMPERIAL OBLIGATIONS AND THE COMMONWEALTH RETURN (scope ENG)
+###########################################################################
+
+# Partnership path only (safe to call from anywhere in ENG scope). Recount the ACTIVE steps and the surviving
+# invested factories, then set the obligation from the table (n x 0.005 before Imperial Preference, the halved
+# 3-decimal table after it; n capped at OBL_CAP), the spirit and the return. Nothing is stored that could drift.
+ENG_update_obligations = {
+	if = {
+		limit = { has_country_flag = ENG_partnership_chosen }
+		set_variable = { ENG_total_investment = 0 }
+		set_variable = { ENG_total_inv_buildings = 0 }
+		if = {
+			limit = {
+				country_exists = CAN
+				CAN = { ENG_partner_investment_active = yes }
+			}
+			CAN = { ENG_inv_count_alive_CAN = yes }
+			add_to_variable = { ENG_total_investment = CAN.ENG_investment_level }
+			add_to_variable = { ENG_total_inv_buildings = ENG_t_alive }
+		}
+		if = {
+			limit = {
+				country_exists = AST
+				AST = { ENG_partner_investment_active = yes }
+			}
+			AST = { ENG_inv_count_alive_AST = yes }
+			add_to_variable = { ENG_total_investment = AST.ENG_investment_level }
+			add_to_variable = { ENG_total_inv_buildings = ENG_t_alive }
+		}
+		if = {
+			limit = {
+				country_exists = SAF
+				SAF = { ENG_partner_investment_active = yes }
+			}
+			SAF = { ENG_inv_count_alive_SAF = yes }
+			add_to_variable = { ENG_total_investment = SAF.ENG_investment_level }
+			add_to_variable = { ENG_total_inv_buildings = ENG_t_alive }
+		}
+		if = {
+			limit = {
+				country_exists = RAJ
+				RAJ = { ENG_partner_investment_active = yes }
+			}
+			RAJ = { ENG_inv_count_alive_RAJ = yes }
+			add_to_variable = { ENG_total_investment = RAJ.ENG_investment_level }
+			add_to_variable = { ENG_total_inv_buildings = ENG_t_alive }
+		}
+		if = {
+			limit = {
+				country_exists = BRA
+				BRA = { ENG_partner_investment_active = yes }
+			}
+			BRA = { ENG_inv_count_alive_BRA = yes }
+			add_to_variable = { ENG_total_investment = BRA.ENG_investment_level }
+			add_to_variable = { ENG_total_inv_buildings = ENG_t_alive }
+		}
+		if = {
+			limit = { check_variable = { ENG_total_investment > 9 } }
+			set_variable = { ENG_obl_consumer_goods = 0.05 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.025 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 8 } }
+			set_variable = { ENG_obl_consumer_goods = 0.045 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.023 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 7 } }
+			set_variable = { ENG_obl_consumer_goods = 0.04 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.02 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 6 } }
+			set_variable = { ENG_obl_consumer_goods = 0.035 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.018 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 5 } }
+			set_variable = { ENG_obl_consumer_goods = 0.03 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.015 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 4 } }
+			set_variable = { ENG_obl_consumer_goods = 0.025 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.013 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 3 } }
+			set_variable = { ENG_obl_consumer_goods = 0.02 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.01 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 2 } }
+			set_variable = { ENG_obl_consumer_goods = 0.015 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.008 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 1 } }
+			set_variable = { ENG_obl_consumer_goods = 0.01 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.005 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { ENG_total_investment > 0 } }
+			set_variable = { ENG_obl_consumer_goods = 0.005 }
+			if = {
+				limit = { has_completed_focus = ENG_imperial_preference }
+				set_variable = { ENG_obl_consumer_goods = 0.003 }
+			}
+		}
+		else = {
+			set_variable = { ENG_obl_consumer_goods = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { ENG_total_investment > 0 }
+				NOT = { has_dynamic_modifier = { modifier = ENG_imperial_obligations_dm } }
+			}
+			add_dynamic_modifier = { modifier = ENG_imperial_obligations_dm }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 0 } }
+				has_dynamic_modifier = { modifier = ENG_imperial_obligations_dm }
+			}
+			remove_dynamic_modifier = { modifier = ENG_imperial_obligations_dm }
+		}
+		if = {
+			limit = { has_country_flag = ENG_commonwealth_returns_active }
+			ENG_commonwealth_returns = yes
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+###########################################################################
+# ONE EFFECT PER INVESTMENT FOCUS (scope ENG, called from the focus completion_reward).
+# D21: the partner always receives the step; the only guard is country_exists (an effect cannot run in a country
+# that does not exist), which prints nothing.
+###########################################################################
+
+# uk_canada_focus: CAN, state 276 (2 civ, 0 mil), chain position 1
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_uk_canada_focus = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					276 = { is_owned_and_controlled_by = CAN }
+				}
+				276 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 2 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 2 }
+					add_to_variable = { ENG_inv_offsite_civ = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_canadian_car_and_foundry: CAN, state 468 (1 civ, 1 mil), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_canadian_car_and_foundry = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					468 = { is_owned_and_controlled_by = CAN }
+				}
+				468 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_montreal_locomotive_works: CAN, state 468 (0 civ, 2 mil, tech armor, armour licences), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_montreal_locomotive_works = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					468 = { is_owned_and_controlled_by = CAN }
+				}
+				468 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_montreal_locomotive_works bonus = 1 uses = 1 category = armor }
+			add_ideas = ENG_inv_armour_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_armour
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_ford_motor_company_of_canada: CAN, state 276 (1 civ, 1 mil, tech motorized_equipment, motor licences), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_ford_motor_company_of_canada = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					276 = { is_owned_and_controlled_by = CAN }
+				}
+				276 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			add_tech_bonus = { name = ENG_ford_motor_company_of_canada bonus = 1 uses = 1 category = motorized_equipment }
+			add_ideas = ENG_inv_motor_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_motor
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_department_of_munitions_and_supply: CAN, state 473 (0 civ, 2 mil), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_department_of_munitions_and_supply = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					473 = { is_owned_and_controlled_by = CAN }
+				}
+				473 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_montreal_locomotive_works }
+				}
+				add_to_variable = { ENG_inv_armor_attack = 0.05 tooltip = ENG_inv_armor_attack_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_ford_motor_company_of_canada }
+				}
+				add_to_variable = { ENG_inv_mot_attack = 0.05 tooltip = ENG_inv_mot_attack_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_camp_borden: CAN, state 276 (0 civ, 2 mil), chain position 5
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_camp_borden = {
+	if = {
+		limit = {
+			country_exists = CAN
+		}
+		CAN = {
+			if = {
+				limit = {
+					276 = { is_owned_and_controlled_by = CAN }
+				}
+				276 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_CAN
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_montreal_locomotive_works }
+				}
+				add_to_variable = { ENG_inv_armor_defence = 0.05 tooltip = ENG_inv_armor_defence_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_ford_motor_company_of_canada }
+				}
+				add_to_variable = { ENG_inv_mech_defence = 0.05 tooltip = ENG_inv_mech_defence_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# uk_australia_focus: AST, state 517 (2 civ, 0 mil), chain position 1
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_uk_australia_focus = {
+	if = {
+		limit = {
+			country_exists = AST
+		}
+		AST = {
+			if = {
+				limit = {
+					517 = { is_owned_and_controlled_by = AST }
+				}
+				517 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 2 }
+						set_state_flag = ENG_inv_for_AST
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 2 }
+					add_to_variable = { ENG_inv_offsite_civ = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_lithgow_small_arms_factory: AST, state 285 (0 civ, 2 mil, tech infantry_weapons, commando licences), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_lithgow_small_arms_factory = {
+	if = {
+		limit = {
+			country_exists = AST
+		}
+		AST = {
+			if = {
+				limit = {
+					285 = { is_owned_and_controlled_by = AST }
+				}
+				285 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_AST
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_lithgow_small_arms_factory bonus = 1 uses = 1 category = infantry_weapons }
+			add_ideas = ENG_inv_commando_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_commando
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_port_stephens_training_centre: AST, state 285 (1 civ, 1 mil, tech marine_tech), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_port_stephens_training_centre = {
+	if = {
+		limit = {
+			country_exists = AST
+		}
+		AST = {
+			if = {
+				limit = {
+					285 = { is_owned_and_controlled_by = AST }
+				}
+				285 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_AST
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			add_tech_bonus = { name = ENG_port_stephens_training_centre bonus = 1 uses = 1 category = marine_tech }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_australian_independent_companies: AST, state 517 (0 civ, 2 mil), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_australian_independent_companies = {
+	if = {
+		limit = {
+			country_exists = AST
+		}
+		AST = {
+			if = {
+				limit = {
+					517 = { is_owned_and_controlled_by = AST }
+				}
+				517 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_AST
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_sf_attack = 0.05 tooltip = ENG_inv_sf_attack_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_munitions_supply_board: AST, state 517 (0 civ, 2 mil), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_munitions_supply_board = {
+	if = {
+		limit = {
+			country_exists = AST
+		}
+		AST = {
+			if = {
+				limit = {
+					517 = { is_owned_and_controlled_by = AST }
+				}
+				517 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_AST
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_sf_defence = 0.05 tooltip = ENG_inv_sf_defence_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# uk_south_africa_focus: SAF, state 275 (2 civ, 0 mil), chain position 1
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_uk_south_africa_focus = {
+	if = {
+		limit = {
+			country_exists = SAF
+		}
+		SAF = {
+			if = {
+				limit = {
+					275 = { is_owned_and_controlled_by = SAF }
+				}
+				275 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 2 }
+						set_state_flag = ENG_inv_for_SAF
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 2 }
+					add_to_variable = { ENG_inv_offsite_civ = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_marmon_herrington: SAF, state 681 (0 civ, 2 mil, tech armor, armour licences), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_marmon_herrington = {
+	if = {
+		limit = {
+			country_exists = SAF
+		}
+		SAF = {
+			if = {
+				limit = {
+					681 = { is_owned_and_controlled_by = SAF }
+				}
+				681 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_SAF
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_marmon_herrington bonus = 1 uses = 1 category = armor }
+			add_ideas = ENG_inv_armour_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_armour
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_the_special_service_battalion: SAF, state 275 (1 civ, 1 mil, tech cat_special_forces_generic, commando licences), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_the_special_service_battalion = {
+	if = {
+		limit = {
+			country_exists = SAF
+		}
+		SAF = {
+			if = {
+				limit = {
+					275 = { is_owned_and_controlled_by = SAF }
+				}
+				275 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_SAF
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			add_tech_bonus = { name = ENG_the_special_service_battalion bonus = 1 uses = 1 category = cat_special_forces_generic }
+			add_ideas = ENG_inv_commando_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_commando
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_the_rand_mines: SAF, state 275 (1 civ, 1 mil), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_the_rand_mines = {
+	if = {
+		limit = {
+			country_exists = SAF
+		}
+		SAF = {
+			if = {
+				limit = {
+					275 = { is_owned_and_controlled_by = SAF }
+				}
+				275 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_SAF
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_marmon_herrington }
+				}
+				add_to_variable = { ENG_inv_armor_attack = 0.05 tooltip = ENG_inv_armor_attack_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_the_special_service_battalion }
+				}
+				add_to_variable = { ENG_inv_sf_attack = 0.05 tooltip = ENG_inv_sf_attack_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_union_war_supplies: SAF, state 719 (0 civ, 2 mil), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_union_war_supplies = {
+	if = {
+		limit = {
+			country_exists = SAF
+		}
+		SAF = {
+			if = {
+				limit = {
+					719 = { is_owned_and_controlled_by = SAF }
+				}
+				719 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_SAF
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_marmon_herrington }
+				}
+				add_to_variable = { ENG_inv_armor_defence = 0.05 tooltip = ENG_inv_armor_defence_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_the_special_service_battalion }
+				}
+				add_to_variable = { ENG_inv_sf_defence = 0.05 tooltip = ENG_inv_sf_defence_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# uk_india_focus: RAJ, state 429 (2 civ, 0 mil), chain position 1
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_uk_india_focus = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					429 = { is_owned_and_controlled_by = RAJ }
+				}
+				429 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 2 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 2 }
+					add_to_variable = { ENG_inv_offsite_civ = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_tata_steel: RAJ, state 435 (1 civ, 1 mil), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_tata_steel = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					435 = { is_owned_and_controlled_by = RAJ }
+				}
+				435 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_indian_ordnance_factories: RAJ, state 431 (0 civ, 2 mil, tech infantry_weapons, infantry licences), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_indian_ordnance_factories = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					431 = { is_owned_and_controlled_by = RAJ }
+				}
+				431 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_indian_ordnance_factories bonus = 1 uses = 1 category = infantry_weapons }
+			add_ideas = ENG_inv_infantry_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_infantry
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_the_indian_army_expansion: RAJ, state 440 (0 civ, 2 mil, tech artillery), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_the_indian_army_expansion = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					440 = { is_owned_and_controlled_by = RAJ }
+				}
+				440 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_the_indian_army_expansion bonus = 1 uses = 1 category = artillery }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_inf_defence = 0.05 tooltip = ENG_inv_inf_defence_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_indian_combined_operations: RAJ, state 429 (1 civ, 1 mil, tech marine_tech), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_indian_combined_operations = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					429 = { is_owned_and_controlled_by = RAJ }
+				}
+				429 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			add_tech_bonus = { name = ENG_indian_combined_operations bonus = 1 uses = 1 category = marine_tech }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_sf_attack = 0.05 tooltip = ENG_inv_sf_attack_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_eastern_group_supply_council: RAJ, state 439 (0 civ, 2 mil), chain position 5
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_eastern_group_supply_council = {
+	if = {
+		limit = {
+			country_exists = RAJ
+		}
+		RAJ = {
+			if = {
+				limit = {
+					439 = { is_owned_and_controlled_by = RAJ }
+				}
+				439 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_RAJ
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_the_indian_army_expansion }
+				}
+				add_to_variable = { ENG_inv_inf_attack = 0.05 tooltip = ENG_inv_inf_attack_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_indian_combined_operations }
+				}
+				add_to_variable = { ENG_inv_sf_defence = 0.05 tooltip = ENG_inv_sf_defence_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_brazilian_partnership: BRA, state 500 (2 civ, 0 mil), chain position 1
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_brazilian_partnership = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					500 = { is_owned_and_controlled_by = BRA }
+				}
+				500 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 2 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 2 }
+					add_to_variable = { ENG_inv_offsite_civ = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_brazilian_rubber: BRA, state 938 (1 civ, 1 mil), chain position 2
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_brazilian_rubber = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					938 = { is_owned_and_controlled_by = BRA }
+				}
+				938 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_itajuba_arms_factory: BRA, state 496 (0 civ, 2 mil, tech infantry_weapons, infantry licences), chain position 3
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_itajuba_arms_factory = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					496 = { is_owned_and_controlled_by = BRA }
+				}
+				496 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_itajuba_arms_factory bonus = 1 uses = 1 category = infantry_weapons }
+			add_ideas = ENG_inv_infantry_licences
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			hidden_effect = {
+				set_country_flag = ENG_inv_role_infantry
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_brazilian_army_reform: BRA, state 502 (0 civ, 2 mil, tech artillery), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_brazilian_army_reform = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					502 = { is_owned_and_controlled_by = BRA }
+				}
+				502 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			add_tech_bonus = { name = ENG_brazilian_army_reform bonus = 1 uses = 1 category = artillery }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_inf_defence = 0.05 tooltip = ENG_inv_inf_defence_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_brazilian_marine_corps: BRA, state 500 (1 civ, 1 mil, tech marine_tech), chain position 4
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_brazilian_marine_corps = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					500 = { is_owned_and_controlled_by = BRA }
+				}
+				500 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_civ_here = 1 }
+						add_to_variable = { ENG_inv_mil_here = 1 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_to_variable = { ENG_inv_offsite_civ = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					add_to_variable = { ENG_inv_offsite_mil = 1 }
+				}
+			}
+			add_tech_bonus = { name = ENG_brazilian_marine_corps bonus = 1 uses = 1 category = marine_tech }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			add_to_variable = { ENG_inv_sf_attack = 0.05 tooltip = ENG_inv_sf_attack_tt }
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+# ENG_fabrica_nacional_de_motores: BRA, state 501 (0 civ, 2 mil), chain position 5
+# Shows: the partner's named state and its factories, research bonus and licence spirit (engine lines),
+# "British Investment:" + the partner's lines, "Imperial Obligations:" + the UK's line while fewer than 10 steps
+# are active (D21: paid whatever the partner's state; only the silent country_exists guard).
+ENG_step_fabrica_nacional_de_motores = {
+	if = {
+		limit = {
+			country_exists = BRA
+		}
+		BRA = {
+			if = {
+				limit = {
+					501 = { is_owned_and_controlled_by = BRA }
+				}
+				501 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+					hidden_effect = {
+						add_to_variable = { ENG_inv_mil_here = 2 }
+						set_state_flag = ENG_inv_for_BRA
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_offsite_building = { type = arms_factory level = 2 }
+					add_to_variable = { ENG_inv_offsite_mil = 2 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.02 tooltip = ENG_inv_factory_output_tt }
+			add_to_variable = { ENG_inv_construction = 0.03 tooltip = ENG_inv_construction_tt }
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_brazilian_army_reform }
+				}
+				add_to_variable = { ENG_inv_inf_attack = 0.05 tooltip = ENG_inv_inf_attack_tt }
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { has_completed_focus = ENG_brazilian_marine_corps }
+				}
+				add_to_variable = { ENG_inv_sf_defence = 0.05 tooltip = ENG_inv_sf_defence_tt }
+			}
+			hidden_effect = {
+				ENG_inv_step_common = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ENG_total_investment > 9 } }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_imperial_obligations_header_tt
+			ENG_show_obligation_step = yes
+		}
+		hidden_effect = { ENG_update_obligations = yes }
+	}
+}
+
+ENG_show_preference_softening = {
+	if = {
+		limit = { check_variable = { ENG_total_investment > 9 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.025 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 8 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.022 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 7 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.02 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 6 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.017 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 5 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.015 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 4 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.012 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 3 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.01 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 2 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.007 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 1 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.005 tooltip = ENG_obl_consumer_goods_tt }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_investment > 0 } }
+		add_to_variable = { ENG_obl_consumer_goods = -0.002 tooltip = ENG_obl_consumer_goods_tt }
+	}
+}
+
+###########################################################################
+# D21 (round 9): no suspension. The investment, once given, stays whatever the partner does (leaving the faction,
+# capitulating, a player take-over). The suspend / resume / restore effects, the flag ENG_investment_suspended, the
+# on_leave_faction call and event tfr_eng_empire.3 are gone (round 9 lead: the leftovers that only served a save made
+# before this change are removed too; validate_all3 reported the flag as tested but never set).
+###########################################################################
+
+# Scope: partner. Weekly check: makes sure the spirit of a partner with investment is present.
+ENG_investment_state_check = {
+	if = {
+		limit = {
+			check_variable = { ENG_investment_level > 0 }
+			NOT = { has_dynamic_modifier = { modifier = ENG_british_investment_dm } }
+		}
+		ENG_partner_refresh_investment_dm = yes
+	}
+}
+
+###########################################################################
+# BRITAIN ALONE: IMPERIAL REQUISITIONS (every existing dominion alike, D21)
+###########################################################################
+
+# Scope subject. Spirit values from the requisition count: base -5% output, -10% construction,
+# +5% consumer goods; each requisition focus taken from it -5% output, -5% construction, +5% consumer goods.
+ENG_requisition_refresh_dm = {
+	set_variable = { ENG_req_factory_output = ENG_requisition_level }
+	multiply_variable = { ENG_req_factory_output = -0.05 }
+	add_to_variable = { ENG_req_factory_output = -0.05 }
+	set_variable = { ENG_req_consumer_goods = ENG_requisition_level }
+	multiply_variable = { ENG_req_consumer_goods = 0.05 }
+	add_to_variable = { ENG_req_consumer_goods = 0.05 }
+	set_variable = { ENG_req_construction = ENG_requisition_level }
+	multiply_variable = { ENG_req_construction = -0.05 }
+	add_to_variable = { ENG_req_construction = -0.1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } } }
+		add_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# Scope subject (ENG_is_requisition_candidate, any controller). Puts Imperial Requisitions on it if it does not carry it.
+# The level is read back from the UK's own ledger, so the spirit always matches what the UK has taken.
+ENG_requisition_impose = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } } }
+		if = {
+			limit = { tag = CAN }
+			set_variable = { ENG_requisition_level = ENG.ENG_req_level_CAN }
+		}
+		if = {
+			limit = { tag = AST }
+			set_variable = { ENG_requisition_level = ENG.ENG_req_level_AST }
+		}
+		if = {
+			limit = { tag = SAF }
+			set_variable = { ENG_requisition_level = ENG.ENG_req_level_SAF }
+		}
+		if = {
+			limit = { tag = RAJ }
+			set_variable = { ENG_requisition_level = ENG.ENG_req_level_RAJ }
+		}
+		ENG_requisition_refresh_dm = yes
+	}
+}
+
+# Scope ENG. Active requisitions = valid requisition focuses of the dominions still requisitioned (Workshop gate
+# and lapse check).
+ENG_req_count_active = {
+	set_variable = { ENG_req_active = 0 }
+	add_to_variable = { ENG_req_active = ENG_req_level_CAN }
+	add_to_variable = { ENG_req_active = ENG_req_level_AST }
+	add_to_variable = { ENG_req_active = ENG_req_level_SAF }
+	add_to_variable = { ENG_req_active = ENG_req_level_RAJ }
+}
+
+###########################################################################
+# ONE EFFECT PER REQUISITION FOCUS (scope ENG). The subject is checked AT COMPLETION.
+# Each requisition is a TRANSFER (review v2 #13/#16): for every factory the focus names, the subject loses one
+# from a state it owns and controls (booked on that state: ENG_req_<type>_taken + ENG_req_from_<TAG>) and the UK
+# gains it offsite (booked on the UK: ENG_req_mil_<TAG> / ENG_req_civ_<TAG>). If the subject has none of that
+# type, the UK gets nothing for that part. ENG_req_level_<TAG> counts the valid requisitions (spirit, Workshop);
+# a requisition that moved nothing does not count (polish round #8).
+###########################################################################
+
+# ENG_requisition_canadian_industry, part CAN: 0 mil, 2 civ moved to the UK as offsite (no calendar gate, A60)
+# Shows: the subject's state losing the factories, the UK's offsite gain, "Imperial Requisitions:" + the subject's
+# lines, the stability cost. The requisition counts (level, spirit, Workshop's active count) only when something moved.
+# D21: the same whoever controls the dominion and whether or not it is in the faction (no is_ai, no player branch).
+ENG_req_step_requisition_canadian_industry_CAN = {
+	if = {
+		limit = {
+			country_exists = CAN
+			CAN = { ENG_can_be_requisitioned = yes }
+		}
+		hidden_effect = { set_temp_variable = { ENG_t_req_moved = 0 } }
+		if = {
+			limit = {
+				CAN = {
+					any_owned_state = {
+						is_controlled_by = CAN
+						industrial_complex > 1
+					}
+				}
+			}
+			CAN = {
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					hidden_effect = {
+						add_to_variable = { ENG_req_civ_taken = 2 }
+						set_state_flag = ENG_req_from_CAN
+					}
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			hidden_effect = {
+				set_temp_variable = { ENG_t_req_moved = 1 }
+				add_to_variable = { ENG_req_civ_CAN = 2 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+				CAN = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_CAN
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_CAN = 1 }
+				}
+			}
+			if = {
+				limit = {
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+				CAN = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_CAN
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_CAN = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ENG_t_req_moved > 0 }
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { ENG_req_level_CAN = 1 }
+				ENG_req_count_active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			CAN = {
+				custom_effect_tooltip = ENG_imperial_requisitions_header_tt
+				add_to_variable = { ENG_req_factory_output = -0.05 tooltip = ENG_req_factory_output_tt }
+				add_to_variable = { ENG_req_construction = -0.05 tooltip = ENG_req_construction_tt }
+				add_to_variable = { ENG_req_consumer_goods = 0.05 tooltip = ENG_req_consumer_goods_tt }
+				hidden_effect = {
+					set_variable = { ENG_requisition_level = ENG.ENG_req_level_CAN }
+					ENG_requisition_refresh_dm = yes
+				}
+			}
+			add_stability = -0.01
+		}
+	}
+}
+
+# ENG_requisition_the_southern_dominions, part AST: 0 mil, 2 civ moved to the UK as offsite (no calendar gate, A60)
+# Shows: the subject's state losing the factories, the UK's offsite gain, "Imperial Requisitions:" + the subject's
+# lines, the stability cost. The requisition counts (level, spirit, Workshop's active count) only when something moved.
+# D21: the same whoever controls the dominion and whether or not it is in the faction (no is_ai, no player branch).
+ENG_req_step_requisition_the_southern_dominions_AST = {
+	if = {
+		limit = {
+			country_exists = AST
+			AST = { ENG_can_be_requisitioned = yes }
+		}
+		hidden_effect = { set_temp_variable = { ENG_t_req_moved = 0 } }
+		if = {
+			limit = {
+				AST = {
+					any_owned_state = {
+						is_controlled_by = AST
+						industrial_complex > 1
+					}
+				}
+			}
+			AST = {
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					hidden_effect = {
+						add_to_variable = { ENG_req_civ_taken = 2 }
+						set_state_flag = ENG_req_from_AST
+					}
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			hidden_effect = {
+				set_temp_variable = { ENG_t_req_moved = 1 }
+				add_to_variable = { ENG_req_civ_AST = 2 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					AST = {
+						any_owned_state = {
+							is_controlled_by = AST
+							industrial_complex > 0
+						}
+					}
+				}
+				AST = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_AST
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_AST = 1 }
+				}
+			}
+			if = {
+				limit = {
+					AST = {
+						any_owned_state = {
+							is_controlled_by = AST
+							industrial_complex > 0
+						}
+					}
+				}
+				AST = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_AST
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_AST = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ENG_t_req_moved > 0 }
+					AST = {
+						any_owned_state = {
+							is_controlled_by = AST
+							industrial_complex > 0
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { ENG_req_level_AST = 1 }
+				ENG_req_count_active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			AST = {
+				custom_effect_tooltip = ENG_imperial_requisitions_header_tt
+				add_to_variable = { ENG_req_factory_output = -0.05 tooltip = ENG_req_factory_output_tt }
+				add_to_variable = { ENG_req_construction = -0.05 tooltip = ENG_req_construction_tt }
+				add_to_variable = { ENG_req_consumer_goods = 0.05 tooltip = ENG_req_consumer_goods_tt }
+				hidden_effect = {
+					set_variable = { ENG_requisition_level = ENG.ENG_req_level_AST }
+					ENG_requisition_refresh_dm = yes
+				}
+			}
+			add_stability = -0.01
+		}
+	}
+}
+
+# ENG_requisition_the_southern_dominions, part SAF: 0 mil, 2 civ moved to the UK as offsite (no calendar gate, A60)
+# Shows: the subject's state losing the factories, the UK's offsite gain, "Imperial Requisitions:" + the subject's
+# lines, the stability cost. The requisition counts (level, spirit, Workshop's active count) only when something moved.
+# D21: the same whoever controls the dominion and whether or not it is in the faction (no is_ai, no player branch).
+ENG_req_step_requisition_the_southern_dominions_SAF = {
+	if = {
+		limit = {
+			country_exists = SAF
+			SAF = { ENG_can_be_requisitioned = yes }
+		}
+		hidden_effect = { set_temp_variable = { ENG_t_req_moved = 0 } }
+		if = {
+			limit = {
+				SAF = {
+					any_owned_state = {
+						is_controlled_by = SAF
+						industrial_complex > 1
+					}
+				}
+			}
+			SAF = {
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					hidden_effect = {
+						add_to_variable = { ENG_req_civ_taken = 2 }
+						set_state_flag = ENG_req_from_SAF
+					}
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			hidden_effect = {
+				set_temp_variable = { ENG_t_req_moved = 1 }
+				add_to_variable = { ENG_req_civ_SAF = 2 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					SAF = {
+						any_owned_state = {
+							is_controlled_by = SAF
+							industrial_complex > 0
+						}
+					}
+				}
+				SAF = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_SAF
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_SAF = 1 }
+				}
+			}
+			if = {
+				limit = {
+					SAF = {
+						any_owned_state = {
+							is_controlled_by = SAF
+							industrial_complex > 0
+						}
+					}
+				}
+				SAF = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_SAF
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_SAF = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ENG_t_req_moved > 0 }
+					SAF = {
+						any_owned_state = {
+							is_controlled_by = SAF
+							industrial_complex > 0
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { ENG_req_level_SAF = 1 }
+				ENG_req_count_active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			SAF = {
+				custom_effect_tooltip = ENG_imperial_requisitions_header_tt
+				add_to_variable = { ENG_req_factory_output = -0.05 tooltip = ENG_req_factory_output_tt }
+				add_to_variable = { ENG_req_construction = -0.05 tooltip = ENG_req_construction_tt }
+				add_to_variable = { ENG_req_consumer_goods = 0.05 tooltip = ENG_req_consumer_goods_tt }
+				hidden_effect = {
+					set_variable = { ENG_requisition_level = ENG.ENG_req_level_SAF }
+					ENG_requisition_refresh_dm = yes
+				}
+			}
+			add_stability = -0.01
+		}
+	}
+}
+
+# ENG_requisition_indian_ordnance, part RAJ: 0 mil, 2 civ moved to the UK as offsite (no calendar gate, A60)
+# Shows: the subject's state losing the factories, the UK's offsite gain, "Imperial Requisitions:" + the subject's
+# lines, the stability cost. The requisition counts (level, spirit, Workshop's active count) only when something moved.
+# D21: the same whoever controls the dominion and whether or not it is in the faction (no is_ai, no player branch).
+ENG_req_step_requisition_indian_ordnance_RAJ = {
+	if = {
+		limit = {
+			country_exists = RAJ
+			RAJ = { ENG_can_be_requisitioned = yes }
+		}
+		hidden_effect = { set_temp_variable = { ENG_t_req_moved = 0 } }
+		if = {
+			limit = {
+				RAJ = {
+					any_owned_state = {
+						is_controlled_by = RAJ
+						industrial_complex > 1
+					}
+				}
+			}
+			RAJ = {
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					hidden_effect = {
+						add_to_variable = { ENG_req_civ_taken = 2 }
+						set_state_flag = ENG_req_from_RAJ
+					}
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			hidden_effect = {
+				set_temp_variable = { ENG_t_req_moved = 1 }
+				add_to_variable = { ENG_req_civ_RAJ = 2 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					RAJ = {
+						any_owned_state = {
+							is_controlled_by = RAJ
+							industrial_complex > 0
+						}
+					}
+				}
+				RAJ = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_RAJ
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_RAJ = 1 }
+				}
+			}
+			if = {
+				limit = {
+					RAJ = {
+						any_owned_state = {
+							is_controlled_by = RAJ
+							industrial_complex > 0
+						}
+					}
+				}
+				RAJ = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_RAJ
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_RAJ = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ENG_t_req_moved > 0 }
+					RAJ = {
+						any_owned_state = {
+							is_controlled_by = RAJ
+							industrial_complex > 0
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { ENG_req_level_RAJ = 1 }
+				ENG_req_count_active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			RAJ = {
+				custom_effect_tooltip = ENG_imperial_requisitions_header_tt
+				add_to_variable = { ENG_req_factory_output = -0.05 tooltip = ENG_req_factory_output_tt }
+				add_to_variable = { ENG_req_construction = -0.05 tooltip = ENG_req_construction_tt }
+				add_to_variable = { ENG_req_consumer_goods = 0.05 tooltip = ENG_req_consumer_goods_tt }
+				hidden_effect = {
+					set_variable = { ENG_requisition_level = ENG.ENG_req_level_RAJ }
+					ENG_requisition_refresh_dm = yes
+				}
+			}
+			add_stability = -0.01
+		}
+	}
+}
+
+# ENG_canadian_steel_for_britain, part CAN: 0 mil, 2 civ moved to the UK as offsite (no calendar gate, A60)
+# Shows: the subject's state losing the factories, the UK's offsite gain, "Imperial Requisitions:" + the subject's
+# lines, the stability cost. The requisition counts (level, spirit, Workshop's active count) only when something moved.
+# D21: the same whoever controls the dominion and whether or not it is in the faction (no is_ai, no player branch).
+ENG_req_step_canadian_steel_for_britain_CAN = {
+	if = {
+		limit = {
+			country_exists = CAN
+			CAN = { ENG_can_be_requisitioned = yes }
+		}
+		hidden_effect = { set_temp_variable = { ENG_t_req_moved = 0 } }
+		if = {
+			limit = {
+				CAN = {
+					any_owned_state = {
+						is_controlled_by = CAN
+						industrial_complex > 1
+					}
+				}
+			}
+			CAN = {
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					hidden_effect = {
+						add_to_variable = { ENG_req_civ_taken = 2 }
+						set_state_flag = ENG_req_from_CAN
+					}
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			hidden_effect = {
+				set_temp_variable = { ENG_t_req_moved = 1 }
+				add_to_variable = { ENG_req_civ_CAN = 2 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+				CAN = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_CAN
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_CAN = 1 }
+				}
+			}
+			if = {
+				limit = {
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+				CAN = {
+					random_owned_controlled_state = {
+						limit = { industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						hidden_effect = {
+							add_to_variable = { ENG_req_civ_taken = 1 }
+							set_state_flag = ENG_req_from_CAN
+						}
+					}
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
+				hidden_effect = {
+					set_temp_variable = { ENG_t_req_moved = 1 }
+					add_to_variable = { ENG_req_civ_CAN = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ENG_t_req_moved > 0 }
+					CAN = {
+						any_owned_state = {
+							is_controlled_by = CAN
+							industrial_complex > 0
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { ENG_req_level_CAN = 1 }
+				ENG_req_count_active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			CAN = {
+				custom_effect_tooltip = ENG_imperial_requisitions_header_tt
+				add_to_variable = { ENG_req_factory_output = -0.05 tooltip = ENG_req_factory_output_tt }
+				add_to_variable = { ENG_req_construction = -0.05 tooltip = ENG_req_construction_tt }
+				add_to_variable = { ENG_req_consumer_goods = 0.05 tooltip = ENG_req_consumer_goods_tt }
+				hidden_effect = {
+					set_variable = { ENG_requisition_level = ENG.ENG_req_level_CAN }
+					ENG_requisition_refresh_dm = yes
+				}
+			}
+			add_stability = -0.01
+		}
+	}
+}
+
+# Scope ENG. Unconditional release of CAN. If CAN still exists, the UK gives up the offsite factories it took
+# from CAN and CAN gets them back in the states they came from (into the freed slot; offsite to CAN where the
+# state is no longer its own and controlled, or the slot is used). If CAN no longer exists, the UK keeps them
+# (polish round #7: nothing vanishes from the game). All bookings are cleared.
+ENG_requisition_release_CAN = {
+	if = {
+		limit = { country_exists = CAN }
+		set_temp_variable = { ENG_t_n = ENG_req_mil_CAN }
+		add_to_variable = { ENG_req_released_mil = ENG_req_mil_CAN }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = arms_factory level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+		set_temp_variable = { ENG_t_n = ENG_req_civ_CAN }
+		add_to_variable = { ENG_req_released_civ = ENG_req_civ_CAN }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = industrial_complex level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+	}
+	set_variable = { ENG_req_mil_CAN = 0 }
+	set_variable = { ENG_req_civ_CAN = 0 }
+	set_variable = { ENG_req_level_CAN = 0 }
+	every_state = {
+		limit = { has_state_flag = ENG_req_from_CAN }
+		if = {
+			limit = { country_exists = CAN }
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_mil_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = CAN
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					CAN = { add_offsite_building = { type = arms_factory level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_mil_taken = 1 }
+			}
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_civ_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = CAN
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					CAN = { add_offsite_building = { type = industrial_complex level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_civ_taken = 1 }
+			}
+		}
+		set_variable = { ENG_req_mil_taken = 0 }
+		set_variable = { ENG_req_civ_taken = 0 }
+		clr_state_flag = ENG_req_from_CAN
+	}
+	if = {
+		limit = { country_exists = CAN }
+		CAN = {
+			set_variable = { ENG_requisition_level = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				remove_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm }
+			}
+		}
+	}
+}
+
+# Scope ENG. Unconditional release of AST. If AST still exists, the UK gives up the offsite factories it took
+# from AST and AST gets them back in the states they came from (into the freed slot; offsite to AST where the
+# state is no longer its own and controlled, or the slot is used). If AST no longer exists, the UK keeps them
+# (polish round #7: nothing vanishes from the game). All bookings are cleared.
+ENG_requisition_release_AST = {
+	if = {
+		limit = { country_exists = AST }
+		set_temp_variable = { ENG_t_n = ENG_req_mil_AST }
+		add_to_variable = { ENG_req_released_mil = ENG_req_mil_AST }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = arms_factory level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+		set_temp_variable = { ENG_t_n = ENG_req_civ_AST }
+		add_to_variable = { ENG_req_released_civ = ENG_req_civ_AST }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = industrial_complex level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+	}
+	set_variable = { ENG_req_mil_AST = 0 }
+	set_variable = { ENG_req_civ_AST = 0 }
+	set_variable = { ENG_req_level_AST = 0 }
+	every_state = {
+		limit = { has_state_flag = ENG_req_from_AST }
+		if = {
+			limit = { country_exists = AST }
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_mil_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = AST
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					AST = { add_offsite_building = { type = arms_factory level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_mil_taken = 1 }
+			}
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_civ_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = AST
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					AST = { add_offsite_building = { type = industrial_complex level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_civ_taken = 1 }
+			}
+		}
+		set_variable = { ENG_req_mil_taken = 0 }
+		set_variable = { ENG_req_civ_taken = 0 }
+		clr_state_flag = ENG_req_from_AST
+	}
+	if = {
+		limit = { country_exists = AST }
+		AST = {
+			set_variable = { ENG_requisition_level = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				remove_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm }
+			}
+		}
+	}
+}
+
+# Scope ENG. Unconditional release of SAF. If SAF still exists, the UK gives up the offsite factories it took
+# from SAF and SAF gets them back in the states they came from (into the freed slot; offsite to SAF where the
+# state is no longer its own and controlled, or the slot is used). If SAF no longer exists, the UK keeps them
+# (polish round #7: nothing vanishes from the game). All bookings are cleared.
+ENG_requisition_release_SAF = {
+	if = {
+		limit = { country_exists = SAF }
+		set_temp_variable = { ENG_t_n = ENG_req_mil_SAF }
+		add_to_variable = { ENG_req_released_mil = ENG_req_mil_SAF }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = arms_factory level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+		set_temp_variable = { ENG_t_n = ENG_req_civ_SAF }
+		add_to_variable = { ENG_req_released_civ = ENG_req_civ_SAF }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = industrial_complex level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+	}
+	set_variable = { ENG_req_mil_SAF = 0 }
+	set_variable = { ENG_req_civ_SAF = 0 }
+	set_variable = { ENG_req_level_SAF = 0 }
+	every_state = {
+		limit = { has_state_flag = ENG_req_from_SAF }
+		if = {
+			limit = { country_exists = SAF }
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_mil_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = SAF
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					SAF = { add_offsite_building = { type = arms_factory level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_mil_taken = 1 }
+			}
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_civ_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = SAF
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					SAF = { add_offsite_building = { type = industrial_complex level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_civ_taken = 1 }
+			}
+		}
+		set_variable = { ENG_req_mil_taken = 0 }
+		set_variable = { ENG_req_civ_taken = 0 }
+		clr_state_flag = ENG_req_from_SAF
+	}
+	if = {
+		limit = { country_exists = SAF }
+		SAF = {
+			set_variable = { ENG_requisition_level = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				remove_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm }
+			}
+		}
+	}
+}
+
+# Scope ENG. Unconditional release of RAJ. If RAJ still exists, the UK gives up the offsite factories it took
+# from RAJ and RAJ gets them back in the states they came from (into the freed slot; offsite to RAJ where the
+# state is no longer its own and controlled, or the slot is used). If RAJ no longer exists, the UK keeps them
+# (polish round #7: nothing vanishes from the game). All bookings are cleared.
+ENG_requisition_release_RAJ = {
+	if = {
+		limit = { country_exists = RAJ }
+		set_temp_variable = { ENG_t_n = ENG_req_mil_RAJ }
+		add_to_variable = { ENG_req_released_mil = ENG_req_mil_RAJ }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = arms_factory level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+		set_temp_variable = { ENG_t_n = ENG_req_civ_RAJ }
+		add_to_variable = { ENG_req_released_civ = ENG_req_civ_RAJ }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_t_n > 0 } }
+			add_offsite_building = { type = industrial_complex level = -1 }
+			subtract_from_temp_variable = { ENG_t_n = 1 }
+		}
+	}
+	set_variable = { ENG_req_mil_RAJ = 0 }
+	set_variable = { ENG_req_civ_RAJ = 0 }
+	set_variable = { ENG_req_level_RAJ = 0 }
+	every_state = {
+		limit = { has_state_flag = ENG_req_from_RAJ }
+		if = {
+			limit = { country_exists = RAJ }
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_mil_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = RAJ
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					RAJ = { add_offsite_building = { type = arms_factory level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_mil_taken = 1 }
+			}
+			while_loop_effect = {
+				limit = { check_variable = { ENG_req_civ_taken > 0 } }
+				if = {
+					limit = {
+						is_owned_and_controlled_by = RAJ
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				else = {
+					RAJ = { add_offsite_building = { type = industrial_complex level = 1 } }
+				}
+				subtract_from_variable = { ENG_req_civ_taken = 1 }
+			}
+		}
+		set_variable = { ENG_req_mil_taken = 0 }
+		set_variable = { ENG_req_civ_taken = 0 }
+		clr_state_flag = ENG_req_from_RAJ
+	}
+	if = {
+		limit = { country_exists = RAJ }
+		RAJ = {
+			set_variable = { ENG_requisition_level = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				remove_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm }
+			}
+		}
+	}
+}
+
+# Scope ENG. D21: the requisition candidate is any existing dominion, so this now releases only a tag that no
+# longer exists (its bookings are cleared and the UK keeps what it took; nothing is given back, so no notice).
+# Runs only for a tag that still has something booked or carries the spirit (round 4: no weekly whole-map loop).
+ENG_requisition_release_check = {
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					country_exists = CAN
+					CAN = { ENG_is_requisition_candidate = yes }
+				}
+			}
+			OR = {
+				check_variable = { ENG_req_mil_CAN > 0 }
+				check_variable = { ENG_req_civ_CAN > 0 }
+				check_variable = { ENG_req_level_CAN > 0 }
+				AND = {
+					country_exists = CAN
+					CAN = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+		}
+		ENG_requisition_release_CAN = yes
+	}
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					country_exists = AST
+					AST = { ENG_is_requisition_candidate = yes }
+				}
+			}
+			OR = {
+				check_variable = { ENG_req_mil_AST > 0 }
+				check_variable = { ENG_req_civ_AST > 0 }
+				check_variable = { ENG_req_level_AST > 0 }
+				AND = {
+					country_exists = AST
+					AST = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+		}
+		ENG_requisition_release_AST = yes
+	}
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					country_exists = SAF
+					SAF = { ENG_is_requisition_candidate = yes }
+				}
+			}
+			OR = {
+				check_variable = { ENG_req_mil_SAF > 0 }
+				check_variable = { ENG_req_civ_SAF > 0 }
+				check_variable = { ENG_req_level_SAF > 0 }
+				AND = {
+					country_exists = SAF
+					SAF = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+		}
+		ENG_requisition_release_SAF = yes
+	}
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					country_exists = RAJ
+					RAJ = { ENG_is_requisition_candidate = yes }
+				}
+			}
+			OR = {
+				check_variable = { ENG_req_mil_RAJ > 0 }
+				check_variable = { ENG_req_civ_RAJ > 0 }
+				check_variable = { ENG_req_level_RAJ > 0 }
+				AND = {
+					country_exists = RAJ
+					RAJ = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+		}
+		ENG_requisition_release_RAJ = yes
+	}
+	ENG_req_count_active = yes
+	if = {
+		limit = {
+			OR = {
+				check_variable = { ENG_req_released_mil > 0 }
+				check_variable = { ENG_req_released_civ > 0 }
+			}
+		}
+		set_variable = { ENG_req_released_mil_last = ENG_req_released_mil }
+		set_variable = { ENG_req_released_civ_last = ENG_req_released_civ }
+		set_variable = { ENG_req_released_mil = 0 }
+		set_variable = { ENG_req_released_civ = 0 }
+		country_event = { id = tfr_eng_empire.5 }
+	}
+}
+
+# Scope ENG. Workshop of the World's factory output lapses for good once fewer than WORKSHOP_MIN requisitions stay
+# active (review v2 #56). Flag-guarded: once. Workshop's output is its own variable (core: the spirit reads
+# ENG_eco_factory_output_total, clamped), so the lapse removes exactly what Workshop added (polish round #6).
+ENG_workshop_lapse_check = {
+	if = {
+		limit = {
+			has_completed_focus = ENG_workshop_of_the_world
+			NOT = { has_country_flag = ENG_workshop_lapsed }
+			NOT = { check_variable = { ENG_req_active > 1 } }
+		}
+		set_country_flag = ENG_workshop_lapsed
+		set_variable = { ENG_eco_workshop_output = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { ENG_workshop_mil_granted > 0 } }
+			add_offsite_building = { type = arms_factory level = -1 }
+			subtract_from_variable = { ENG_workshop_mil_granted = 1 }
+		}
+		ENG_refresh_modifiers = yes
+	}
+}
+
+
+###########################################################################
+# THE LINES OF COMMONWEALTH OF NATIONS AND WORKSHOP OF THE WORLD. Scope ENG. Round 8 (A71): called by the focus when it
+# completes (no owed flag, no payer).
+###########################################################################
+ENG_emp_pay_cwn = {
+	hidden_effect = { set_country_flag = ENG_commonwealth_returns_active }
+	if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 29 } }
+		add_offsite_building = { type = arms_factory level = 4 }
+		hidden_effect = { set_variable = { ENG_cwn_mil_granted = 4 } }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 19 } }
+		add_offsite_building = { type = arms_factory level = 3 }
+		hidden_effect = { set_variable = { ENG_cwn_mil_granted = 3 } }
+	}
+	else_if = {
+		limit = { check_variable = { ENG_total_inv_buildings > 9 } }
+		add_offsite_building = { type = arms_factory level = 2 }
+		hidden_effect = { set_variable = { ENG_cwn_mil_granted = 2 } }
+	}
+	custom_effect_tooltip = generic_skip_one_line_tt
+	if = {
+		limit = {
+			country_exists = CAN
+			CAN = {
+				ENG_is_investment_partner = yes
+				check_variable = { ENG_investment_level > 0 }
+			}
+		}
+		CAN = {
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.05 tooltip = ENG_inv_factory_output_tt }
+			hidden_effect = { ENG_partner_refresh_investment_dm = yes }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = AST
+			AST = {
+				ENG_is_investment_partner = yes
+				check_variable = { ENG_investment_level > 0 }
+			}
+		}
+		AST = {
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.05 tooltip = ENG_inv_factory_output_tt }
+			hidden_effect = { ENG_partner_refresh_investment_dm = yes }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = SAF
+			SAF = {
+				ENG_is_investment_partner = yes
+				check_variable = { ENG_investment_level > 0 }
+			}
+		}
+		SAF = {
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.05 tooltip = ENG_inv_factory_output_tt }
+			hidden_effect = { ENG_partner_refresh_investment_dm = yes }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = RAJ
+			RAJ = {
+				ENG_is_investment_partner = yes
+				check_variable = { ENG_investment_level > 0 }
+			}
+		}
+		RAJ = {
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.05 tooltip = ENG_inv_factory_output_tt }
+			hidden_effect = { ENG_partner_refresh_investment_dm = yes }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = BRA
+			BRA = {
+				ENG_is_investment_partner = yes
+				check_variable = { ENG_investment_level > 0 }
+			}
+		}
+		BRA = {
+			ENG_show_british_investment_header = yes
+			add_to_variable = { ENG_inv_factory_output = 0.05 tooltip = ENG_inv_factory_output_tt }
+			hidden_effect = { ENG_partner_refresh_investment_dm = yes }
+		}
+	}
+	hidden_effect = { ENG_update_obligations = yes }
+}
+
+ENG_emp_pay_workshop = {
+	add_offsite_building = { type = arms_factory level = 3 }
+	hidden_effect = { set_variable = { ENG_workshop_mil_granted = 3 } }
+	hidden_effect = { ENG_refresh_modifiers = yes }
+}
+
+
+
+###########################################################################
+# WEEKLY SWEEP (on_weekly_ENG). Scope ENG.
+# The Britain Alone colour is set once, by the focus, and never re-applied (review v2 #12), so the host's
+# colour tool (COLORBLIND_* cosmetic tags) is never overridden.
+###########################################################################
+ENG_empire_weekly_sweep = {
+	if = {
+		limit = { has_country_flag = ENG_partnership_chosen }
+		if = {
+			limit = { country_exists = CAN }
+			CAN = { ENG_investment_state_check = yes }
+		}
+		if = {
+			limit = { country_exists = AST }
+			AST = { ENG_investment_state_check = yes }
+		}
+		if = {
+			limit = { country_exists = SAF }
+			SAF = { ENG_investment_state_check = yes }
+		}
+		if = {
+			limit = { country_exists = RAJ }
+			RAJ = { ENG_investment_state_check = yes }
+		}
+		if = {
+			limit = { country_exists = BRA }
+			BRA = { ENG_investment_state_check = yes }
+		}
+		ENG_update_obligations = yes
+	}
+	if = {
+		limit = { has_country_flag = ENG_britain_alone_chosen }
+		ENG_requisition_release_check = yes
+		if = {
+			limit = {
+				country_exists = CAN
+				CAN = {
+					ENG_is_requisition_candidate = yes
+					NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+			CAN = { ENG_requisition_impose = yes }
+		}
+		if = {
+			limit = {
+				country_exists = AST
+				AST = {
+					ENG_is_requisition_candidate = yes
+					NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+			AST = { ENG_requisition_impose = yes }
+		}
+		if = {
+			limit = {
+				country_exists = SAF
+				SAF = {
+					ENG_is_requisition_candidate = yes
+					NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+			SAF = { ENG_requisition_impose = yes }
+		}
+		if = {
+			limit = {
+				country_exists = RAJ
+				RAJ = {
+					ENG_is_requisition_candidate = yes
+					NOT = { has_dynamic_modifier = { modifier = ENG_imperial_requisitions_dm } }
+				}
+			}
+			RAJ = { ENG_requisition_impose = yes }
+		}
+		ENG_workshop_lapse_check = yes
+	}
+}

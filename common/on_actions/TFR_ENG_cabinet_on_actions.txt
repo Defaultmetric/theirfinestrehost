@@ -1,0 +1,17 @@
+### Part cabinet (v3, round 4): daily driver of the War Cabinet lanes (ENG only, a few flag checks per day).
+
+on_actions = {
+	on_daily_ENG = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = ENG_cabinet_formed
+						has_completed_focus = ENG_the_war_cabinet
+					}
+				}
+				ENG_cabinet_daily_tick = yes
+			}
+		}
+	}
+}

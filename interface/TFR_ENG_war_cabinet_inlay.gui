@@ -1,0 +1,295 @@
+### Part cabinet (A56): the War Cabinet window. Written by cabinet_work/gen_cabinet3.py.
+guiTypes = {
+	containerWindowType = {
+		name = "eng_war_cabinet_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 460 }
+		clipping = no
+
+		background = { name = "background" quadTextureSprite = "GFX_tiled_plain_bg" alwaystransparent = yes }
+
+		instantTextBoxType = {
+			name = "eng_cab_title"
+			orientation = upper_left
+			position = { x = 0 y = 12 }
+			font = "hoi_36header"
+			text = "ENG_cab_inlay_title"
+			format = center
+			maxWidth = 600
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# seat 1
+		iconType = {
+			name = "eng_cab_seat1_frame"
+			spriteType = "GFX_ascended_advisors_frame"
+			orientation = upper_left
+			position = { x = 69 y = 56 }
+			context_aware_tooltip = ENG_cab_inlay_seat1_tt
+		}
+		iconType = {
+			name = "eng_cab_seat1_portrait"
+			spriteType = "GFX_blank_leader_portrait"
+			orientation = upper_left
+			position = { x = 99 y = 99 }
+			scale = 1.1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat1_name_box"
+			spriteType = "GFX_ascended_advisor_name_box"
+			orientation = upper_left
+			position = { x = 62 y = 197 }
+			context_aware_tooltip = ENG_cab_inlay_seat1_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat1_name"
+			orientation = upper_left
+			position = { x = 62 y = 200 }
+			font = "hoi_20b"
+			context_aware_text = "ENG_cab_inlay_seat1_name"
+			format = center
+			maxWidth = 146
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat1_office_box"
+			spriteType = "GFX_ascended_advisor_trait_box"
+			orientation = upper_left
+			position = { x = 63 y = 225 }
+			context_aware_tooltip = ENG_cab_inlay_seat1_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat1_office"
+			orientation = upper_left
+			position = { x = 65 y = 228 }
+			font = "hoi_18mbs"
+			context_aware_text = "ENG_cab_inlay_seat1_office"
+			format = center
+			maxWidth = 140
+			maxHeight = 38
+			alwaystransparent = yes
+		}
+
+		# seat 2
+		iconType = {
+			name = "eng_cab_seat2_frame"
+			spriteType = "GFX_ascended_advisors_frame"
+			orientation = upper_left
+			position = { x = 234 y = 56 }
+			context_aware_tooltip = ENG_cab_inlay_seat2_tt
+		}
+		iconType = {
+			name = "eng_cab_seat2_portrait"
+			spriteType = "GFX_blank_leader_portrait"
+			orientation = upper_left
+			position = { x = 264 y = 99 }
+			scale = 1.1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat2_name_box"
+			spriteType = "GFX_ascended_advisor_name_box"
+			orientation = upper_left
+			position = { x = 227 y = 197 }
+			context_aware_tooltip = ENG_cab_inlay_seat2_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat2_name"
+			orientation = upper_left
+			position = { x = 227 y = 200 }
+			font = "hoi_20b"
+			context_aware_text = "ENG_cab_inlay_seat2_name"
+			format = center
+			maxWidth = 146
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat2_office_box"
+			spriteType = "GFX_ascended_advisor_trait_box"
+			orientation = upper_left
+			position = { x = 228 y = 225 }
+			context_aware_tooltip = ENG_cab_inlay_seat2_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat2_office"
+			orientation = upper_left
+			position = { x = 230 y = 228 }
+			font = "hoi_18mbs"
+			context_aware_text = "ENG_cab_inlay_seat2_office"
+			format = center
+			maxWidth = 140
+			maxHeight = 38
+			alwaystransparent = yes
+		}
+
+		# seat 3
+		iconType = {
+			name = "eng_cab_seat3_frame"
+			spriteType = "GFX_ascended_advisors_frame"
+			orientation = upper_left
+			position = { x = 399 y = 56 }
+			context_aware_tooltip = ENG_cab_inlay_seat3_tt
+		}
+		iconType = {
+			name = "eng_cab_seat3_portrait"
+			spriteType = "GFX_blank_leader_portrait"
+			orientation = upper_left
+			position = { x = 429 y = 99 }
+			scale = 1.1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat3_name_box"
+			spriteType = "GFX_ascended_advisor_name_box"
+			orientation = upper_left
+			position = { x = 392 y = 197 }
+			context_aware_tooltip = ENG_cab_inlay_seat3_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat3_name"
+			orientation = upper_left
+			position = { x = 392 y = 200 }
+			font = "hoi_20b"
+			context_aware_text = "ENG_cab_inlay_seat3_name"
+			format = center
+			maxWidth = 146
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "eng_cab_seat3_office_box"
+			spriteType = "GFX_ascended_advisor_trait_box"
+			orientation = upper_left
+			position = { x = 393 y = 225 }
+			context_aware_tooltip = ENG_cab_inlay_seat3_tt
+		}
+		instantTextBoxType = {
+			name = "eng_cab_seat3_office"
+			orientation = upper_left
+			position = { x = 395 y = 228 }
+			font = "hoi_18mbs"
+			context_aware_text = "ENG_cab_inlay_seat3_office"
+			format = center
+			maxWidth = 140
+			maxHeight = 38
+			alwaystransparent = yes
+		}
+
+		# the seven ministers
+		containerWindowType = {
+			name = "eng_cab_roster"
+			orientation = upper_left
+			position = { x = 30 y = 284 }
+			size = { width = 540 height = 83 }
+			clipping = no
+			background = { name = "eng_cab_roster_bg" quadTextureSprite = "GFX_tiled_plain_bg2" alwaystransparent = yes }
+			iconType = {
+				name = "eng_cab_bevin_icon"
+				spriteType = "GFX_eng_cab_bevin_dim"
+				orientation = upper_left
+				position = { x = 10 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_bevin_tt
+			}
+			iconType = {
+				name = "eng_cab_cripps_icon"
+				spriteType = "GFX_eng_cab_cripps_dim"
+				orientation = upper_left
+				position = { x = 85 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_cripps_tt
+			}
+			iconType = {
+				name = "eng_cab_beaverbrook_icon"
+				spriteType = "GFX_eng_cab_beaverbrook_dim"
+				orientation = upper_left
+				position = { x = 160 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_beaverbrook_tt
+			}
+			iconType = {
+				name = "eng_cab_menzies_icon"
+				spriteType = "GFX_eng_cab_menzies_dim"
+				orientation = upper_left
+				position = { x = 235 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_menzies_tt
+			}
+			iconType = {
+				name = "eng_cab_eden_icon"
+				spriteType = "GFX_eng_cab_eden_dim"
+				orientation = upper_left
+				position = { x = 310 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_eden_tt
+			}
+			iconType = {
+				name = "eng_cab_bridges_icon"
+				spriteType = "GFX_eng_cab_bridges_dim"
+				orientation = upper_left
+				position = { x = 385 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_bridges_tt
+			}
+			iconType = {
+				name = "eng_cab_bracken_icon"
+				spriteType = "GFX_eng_cab_bracken_dim"
+				orientation = upper_left
+				position = { x = 460 y = 5 }
+				context_aware_tooltip = ENG_cab_inlay_bracken_tt
+			}
+		}
+
+		# Cabinet Directives
+		containerWindowType = {
+			name = "eng_cab_directives"
+			orientation = upper_left
+			position = { x = 30 y = 373 }
+			size = { width = 540 height = 66 }
+			clipping = no
+			background = { name = "eng_cab_directives_bg" quadTextureSprite = "GFX_tiled_plain_bg2" alwaystransparent = yes }
+			instantTextBoxType = {
+				name = "eng_cab_directives_label"
+				orientation = upper_left
+				position = { x = 10 y = 22 }
+				font = "hoi_20b"
+				text = "ENG_cabinet_directives_category"
+				format = center
+				maxWidth = 260
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "eng_cab_dir1_icon"
+				spriteType = "GFX_eng_cab_dir1_off"
+				orientation = upper_left
+				position = { x = 290 y = 6 }
+				scale = 0.8
+				context_aware_tooltip = ENG_cab_inlay_dir1_tt
+			}
+			iconType = {
+				name = "eng_cab_dir2_icon"
+				spriteType = "GFX_eng_cab_dir2_off"
+				orientation = upper_left
+				position = { x = 350 y = 6 }
+				scale = 0.8
+				context_aware_tooltip = ENG_cab_inlay_dir2_tt
+			}
+			iconType = {
+				name = "eng_cab_dir3_icon"
+				spriteType = "GFX_eng_cab_dir3_off"
+				orientation = upper_left
+				position = { x = 410 y = 6 }
+				scale = 0.8
+				context_aware_tooltip = ENG_cab_inlay_dir3_tt
+			}
+			iconType = {
+				name = "eng_cab_dir4_icon"
+				spriteType = "GFX_eng_cab_dir4_off"
+				orientation = upper_left
+				position = { x = 470 y = 6 }
+				scale = 0.8
+				context_aware_tooltip = ENG_cab_inlay_dir4_tt
+			}
+		}
+	}
+}

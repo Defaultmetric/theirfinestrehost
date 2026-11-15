@@ -1,0 +1,149 @@
+ENG_air_chain_home_category = {
+	ENG_air_chain_home_yorkshire = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = ENG }
+
+		visible = {
+			has_completed_focus = ENG_the_dowding_system
+		}
+
+		available = {
+			has_tech = radio_detection
+			118 = { ENG_air_can_build_chain_home = yes }
+		}
+
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		highlight_states = { highlight_state_targets = { state = 118 } }
+
+		remove_effect = {
+			if = {
+				limit = { 118 = { ENG_air_can_build_chain_home = yes } }
+				118 = {
+					set_building_level = {
+						type = radar_station
+						level = 3
+					}
+				}
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	ENG_air_chain_home_northern_england = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = ENG }
+
+		visible = {
+			has_completed_focus = ENG_the_dowding_system
+		}
+
+		available = {
+			has_tech = radio_detection
+			182 = { ENG_air_can_build_chain_home = yes }
+		}
+
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		highlight_states = { highlight_state_targets = { state = 182 } }
+
+		remove_effect = {
+			if = {
+				limit = { 182 = { ENG_air_can_build_chain_home = yes } }
+				182 = {
+					set_building_level = {
+						type = radar_station
+						level = 3
+					}
+				}
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	ENG_air_chain_home_scottish_lowlands = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = ENG }
+
+		visible = {
+			has_completed_focus = ENG_the_dowding_system
+		}
+
+		available = {
+			has_tech = radio_detection
+			100 = { ENG_air_can_build_chain_home = yes }
+		}
+
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		highlight_states = { highlight_state_targets = { state = 100 } }
+
+		remove_effect = {
+			if = {
+				limit = { 100 = { ENG_air_can_build_chain_home = yes } }
+				100 = {
+					set_building_level = {
+						type = radar_station
+						level = 3
+					}
+				}
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	ENG_air_chain_home_aberdeenshire = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = ENG }
+
+		visible = {
+			has_completed_focus = ENG_the_dowding_system
+		}
+
+		available = {
+			has_tech = radio_detection
+			698 = { ENG_air_can_build_chain_home = yes }
+		}
+
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		highlight_states = { highlight_state_targets = { state = 698 } }
+
+		remove_effect = {
+			if = {
+				limit = { 698 = { ENG_air_can_build_chain_home = yes } }
+				698 = {
+					set_building_level = {
+						type = radar_station
+						level = 3
+					}
+				}
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+}

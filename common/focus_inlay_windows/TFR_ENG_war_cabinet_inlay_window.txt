@@ -1,0 +1,391 @@
+### Part cabinet (A56): the War Cabinet window, a focus inlay window of the UK tree. Display only: scripted_images
+### only (no scripted_buttons, no progressbars), as Germany's Inner Circle. Written by cabinet_work/gen_cabinet3.py.
+### Tree entry (integrator): inlay_window = { id = eng_war_cabinet_inlay_window position = { x = 1606 y = 1000 } }
+
+eng_war_cabinet_inlay_window = {
+	window_name = eng_war_cabinet_ui_window
+	internal = yes
+	visible = {
+		original_tag = ENG
+	}
+	scripted_images = {
+		eng_cab_seat1_portrait = {
+			GFX_idea_ENG_ernest_bevin = {
+				has_country_flag = ENG_cabinet_bevin_seated
+			}
+			GFX_idea_ENG_generic_1 = {
+				has_country_flag = ENG_cabinet_cripps_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+					}
+				}
+			}
+			GFX_idea_ENG_maxwell_aitken = {
+				has_country_flag = ENG_cabinet_beaverbrook_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+					}
+				}
+			}
+			GFX_idea_eng_stewart_menzies = {
+				has_country_flag = ENG_cabinet_menzies_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_2 = {
+				has_country_flag = ENG_cabinet_eden_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_3 = {
+				has_country_flag = ENG_cabinet_bridges_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+					}
+				}
+			}
+			GFX_idea_generic_political_advisor_europe_2 = {
+				has_country_flag = ENG_cabinet_bracken_seated
+				NOT = {
+					OR = {
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+						has_country_flag = ENG_cabinet_bridges_seated
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		eng_cab_seat2_portrait = {
+			GFX_idea_ENG_generic_1 = {
+				has_country_flag = ENG_cabinet_cripps_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+				}
+			}
+			GFX_idea_ENG_maxwell_aitken = {
+				has_country_flag = ENG_cabinet_beaverbrook_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 2
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+					}
+				}
+			}
+			GFX_idea_eng_stewart_menzies = {
+				has_country_flag = ENG_cabinet_menzies_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 2
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_2 = {
+				has_country_flag = ENG_cabinet_eden_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 2
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_3 = {
+				has_country_flag = ENG_cabinet_bridges_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+					has_country_flag = ENG_cabinet_eden_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 2
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+					}
+				}
+			}
+			GFX_idea_generic_political_advisor_europe_2 = {
+				has_country_flag = ENG_cabinet_bracken_seated
+				count_triggers = {
+					amount = 1
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+					has_country_flag = ENG_cabinet_eden_seated
+					has_country_flag = ENG_cabinet_bridges_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 2
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+						has_country_flag = ENG_cabinet_bridges_seated
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		eng_cab_seat3_portrait = {
+			GFX_idea_ENG_maxwell_aitken = {
+				has_country_flag = ENG_cabinet_beaverbrook_seated
+				count_triggers = {
+					amount = 2
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+				}
+			}
+			GFX_idea_eng_stewart_menzies = {
+				has_country_flag = ENG_cabinet_menzies_seated
+				count_triggers = {
+					amount = 2
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 3
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_2 = {
+				has_country_flag = ENG_cabinet_eden_seated
+				count_triggers = {
+					amount = 2
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 3
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+					}
+				}
+			}
+			GFX_idea_ENG_generic_3 = {
+				has_country_flag = ENG_cabinet_bridges_seated
+				count_triggers = {
+					amount = 2
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+					has_country_flag = ENG_cabinet_eden_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 3
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+					}
+				}
+			}
+			GFX_idea_generic_political_advisor_europe_2 = {
+				has_country_flag = ENG_cabinet_bracken_seated
+				count_triggers = {
+					amount = 2
+					has_country_flag = ENG_cabinet_bevin_seated
+					has_country_flag = ENG_cabinet_cripps_seated
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					has_country_flag = ENG_cabinet_menzies_seated
+					has_country_flag = ENG_cabinet_eden_seated
+					has_country_flag = ENG_cabinet_bridges_seated
+				}
+				NOT = {
+					count_triggers = {
+						amount = 3
+						has_country_flag = ENG_cabinet_bevin_seated
+						has_country_flag = ENG_cabinet_cripps_seated
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+						has_country_flag = ENG_cabinet_menzies_seated
+						has_country_flag = ENG_cabinet_eden_seated
+						has_country_flag = ENG_cabinet_bridges_seated
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		eng_cab_bevin_icon = {
+			GFX_eng_cab_bevin_seated = {
+				has_country_flag = ENG_cabinet_bevin_seated
+			}
+			GFX_eng_cab_bevin_unavailable = {
+				NOT = {
+					ENG_cabinet_has_free_seat = yes
+				}
+			}
+			GFX_eng_cab_bevin_dim = yes
+		}
+		eng_cab_cripps_icon = {
+			GFX_eng_cab_cripps_seated = {
+				has_country_flag = ENG_cabinet_cripps_seated
+			}
+			GFX_eng_cab_cripps_unavailable = {
+				OR = {
+					has_country_flag = ENG_cabinet_beaverbrook_seated
+					NOT = {
+						ENG_cabinet_has_free_seat = yes
+					}
+				}
+			}
+			GFX_eng_cab_cripps_dim = yes
+		}
+		eng_cab_beaverbrook_icon = {
+			GFX_eng_cab_beaverbrook_seated = {
+				has_country_flag = ENG_cabinet_beaverbrook_seated
+			}
+			GFX_eng_cab_beaverbrook_unavailable = {
+				OR = {
+					has_country_flag = ENG_cabinet_cripps_seated
+					NOT = {
+						ENG_cabinet_has_free_seat = yes
+					}
+				}
+			}
+			GFX_eng_cab_beaverbrook_dim = yes
+		}
+		eng_cab_menzies_icon = {
+			GFX_eng_cab_menzies_seated = {
+				has_country_flag = ENG_cabinet_menzies_seated
+			}
+			GFX_eng_cab_menzies_unavailable = {
+				NOT = {
+					ENG_cabinet_has_free_seat = yes
+				}
+			}
+			GFX_eng_cab_menzies_dim = yes
+		}
+		eng_cab_eden_icon = {
+			GFX_eng_cab_eden_seated = {
+				has_country_flag = ENG_cabinet_eden_seated
+			}
+			GFX_eng_cab_eden_unavailable = {
+				OR = {
+					has_country_flag = ENG_cabinet_bridges_seated
+					NOT = {
+						ENG_cabinet_has_free_seat = yes
+					}
+				}
+			}
+			GFX_eng_cab_eden_dim = yes
+		}
+		eng_cab_bridges_icon = {
+			GFX_eng_cab_bridges_seated = {
+				has_country_flag = ENG_cabinet_bridges_seated
+			}
+			GFX_eng_cab_bridges_unavailable = {
+				OR = {
+					has_country_flag = ENG_cabinet_eden_seated
+					NOT = {
+						ENG_cabinet_has_free_seat = yes
+					}
+				}
+			}
+			GFX_eng_cab_bridges_dim = yes
+		}
+		eng_cab_bracken_icon = {
+			GFX_eng_cab_bracken_seated = {
+				has_country_flag = ENG_cabinet_bracken_seated
+			}
+			GFX_eng_cab_bracken_unavailable = {
+				NOT = {
+					ENG_cabinet_has_free_seat = yes
+				}
+			}
+			GFX_eng_cab_bracken_dim = yes
+		}
+		eng_cab_dir1_icon = {
+			GFX_idea_generic_production_bonus = {
+				has_idea = ENG_directive_escorts_idea
+			}
+			GFX_eng_cab_dir1_off = yes
+		}
+		eng_cab_dir2_icon = {
+			GFX_idea_generic_production_bonus = {
+				has_idea = ENG_directive_coast_defence_idea
+			}
+			GFX_eng_cab_dir2_off = yes
+		}
+		eng_cab_dir3_icon = {
+			GFX_idea_generic_production_bonus = {
+				has_idea = ENG_directive_fuel_idea
+			}
+			GFX_eng_cab_dir3_off = yes
+		}
+		eng_cab_dir4_icon = {
+			GFX_idea_generic_research_bonus = {
+				has_idea = ENG_directive_recruitment_idea
+			}
+			GFX_eng_cab_dir4_off = yes
+		}
+	}
+}

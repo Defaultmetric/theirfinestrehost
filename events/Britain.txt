@@ -332,15 +332,41 @@ country_event = {
 	option = {
 		name = britain.10.b
 		kill_country_leader = yes
-		create_country_leader = {
-			name = "Lord Edward Halifax"
-			desc = "POLITICS_EDWARD_HALIFAX_DESC"
-			picture = GFX_portrait_Lord_Edward_Halifax
-			expire = "1965.1.1"
-			ideology = conservatism
-			traits = {
-				viceroy_emeritus
-				cautious_arbiter
+		# TFR_ENG_REWORK: promote the existing character ENG_edward_halifax (no duplicate Halifax)
+		if = {
+			limit = { has_character = ENG_edward_halifax }
+			if = {
+				limit = {
+					ENG_edward_halifax = {
+						is_hired_as_advisor = yes
+					}
+				}
+				deactivate_advisor = ENG_edward_halifax
+			}
+			add_country_leader_role = {
+				character = ENG_edward_halifax
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1"
+					traits = {
+						viceroy_emeritus
+						cautious_arbiter
+					}
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "Lord Edward Halifax"
+				desc = "POLITICS_EDWARD_HALIFAX_DESC"
+				picture = GFX_portrait_Lord_Edward_Halifax
+				expire = "1965.1.1"
+				ideology = conservatism
+				traits = {
+					viceroy_emeritus
+					cautious_arbiter
+				}
 			}
 		}
 	}
@@ -921,7 +947,7 @@ country_event = {
     trigger = {
         original_tag = ENG
         has_completed_focus = shadow_scheme_focus
-        has_war = yes
+        has_war_with_major = yes
     }
 
     mean_time_to_happen = {
@@ -950,6 +976,7 @@ country_event = {
 		random_owned_controlled_state = {
 			limit = {
 				is_in_home_area = yes
+				NOT = { has_state_flag = shadow_scheme_2AF }
 				free_building_slots = {
 					building = arms_factory
 					size > 1

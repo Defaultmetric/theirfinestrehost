@@ -1073,6 +1073,27 @@ characters={
 			}
 		}
 		advisor={
+			slot = high_command
+			idea_token = ENG_raymond_briggs_mobile
+			ledger = army
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_completed_focus = ENG_the_mobile_division
+			}
+			available = {
+				has_completed_focus = ENG_the_mobile_division
+			}
+			traits = {
+				ENG_trait_mobile_division
+			}
+			cost = 0
+			ai_will_do = {
+				base = 2
+			}
+		}
+		advisor={
 			cost = 100
 			slot = theorist
 			idea_token = ENG_raymond_briggs
@@ -1290,6 +1311,27 @@ characters={
 		portraits={
 			army={
 				small="GFX_idea_edmund_ironside"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ENG_edmund_ironside_set_piece
+			ledger = army
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_completed_focus = ENG_the_set_piece_battle
+			}
+			available = {
+				has_completed_focus = ENG_the_set_piece_battle
+			}
+			traits = {
+				ENG_trait_set_piece
+			}
+			cost = 0
+			ai_will_do = {
+				base = 2
 			}
 		}
 		advisor={
@@ -1768,14 +1810,9 @@ characters={
 			slot = political_advisor
 			idea_token = ENG_philip_kerr
 			available  = {
-				if  = {
-					limit  = {
-						has_dlc = "Man the Guns"
-					}
-					NOT = {
-						has_completed_focus  = ENG_no_further_appeasement 
-					}
-					has_government  = democratic 
+				has_government  = democratic
+				NOT = {
+					has_completed_focus  = ENG_end_the_policy_of_appeasement
 				}
 			}
 			allowed  = {
@@ -1831,6 +1868,9 @@ characters={
 			idea_token = ENG_maxwell_aitken
 			allowed  = {
 				original_tag  = ENG
+			}
+			available = {
+				custom_trigger_tooltip = { tooltip = ENG_cabinet_not_seated_tt NOT = { has_country_flag = ENG_cabinet_beaverbrook_seated } }
 			}
 			traits  = {
 				war_industrialist 
@@ -1899,6 +1939,9 @@ characters={
 			idea_token = ENG_ernest_bevin
 			allowed  = {
 				original_tag  = ENG
+			}
+			available = {
+				custom_trigger_tooltip = { tooltip = ENG_cabinet_not_seated_tt NOT = { has_country_flag = ENG_cabinet_bevin_seated } }
 			}
 			traits  = {
 				quartermaster_general 
@@ -2446,6 +2489,7 @@ characters={
 			idea_token = eng_stewart_menzies
 			available  = {
 				has_intelligence_agency  = yes 
+				custom_trigger_tooltip = { tooltip = ENG_cabinet_not_seated_tt NOT = { has_country_flag = ENG_cabinet_menzies_seated } }
 			}
 			allowed  = {
 				original_tag  = ENG
@@ -2631,6 +2675,177 @@ characters={
 			traits = { scientist_trait_electronics_specialist }
 			skills = {
 				specialization_air = 2
+			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part cabinet)
+	ENG_stafford_cripps = {
+		name = ENG_stafford_cripps
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_generic_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_stafford_cripps
+			allowed = {
+				original_tag = ENG
+			}
+			available = {
+				has_completed_focus = ENG_the_war_cabinet
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_cripps_seated
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_beaverbrook_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_beaverbrook_seated
+					}
+				}
+			}
+			traits = { silent_workhorse }
+			ai_will_do = {
+				base = 1
+			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part cabinet)
+	ENG_brendan_bracken = {
+		name = ENG_brendan_bracken
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_brendan_bracken
+			allowed = {
+				original_tag = ENG
+			}
+			available = {
+				has_completed_focus = ENG_the_war_cabinet
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_bracken_seated
+					}
+				}
+			}
+			traits = { propaganda_expert }
+			ai_will_do = {
+				base = 1
+			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part cabinet)
+	ENG_anthony_eden = {
+		name = ENG_anthony_eden
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_generic_2"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_anthony_eden
+			allowed = {
+				original_tag = ENG
+			}
+			available = {
+				has_completed_focus = ENG_the_war_cabinet
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_eden_seated
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_bridges_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_bridges_seated
+					}
+				}
+			}
+			traits = { smooth_talking_charmer }
+			ai_will_do = {
+				base = 1
+			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part cabinet)
+	ENG_edward_bridges = {
+		name = ENG_edward_bridges
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_generic_3"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_edward_bridges
+			allowed = {
+				original_tag = ENG
+			}
+			available = {
+				has_completed_focus = ENG_the_war_cabinet
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_bridges_seated
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_cabinet_eden_not_seated_tt
+					NOT = {
+						has_country_flag = ENG_cabinet_eden_seated
+					}
+				}
+			}
+			traits = { silent_workhorse }
+			ai_will_do = {
+				base = 1
+			}
+		}
+	}
+
+	# TFR_ENG_REWORK v3 (part politics)
+	ENG_edward_halifax={
+		name=ENG_edward_halifax
+		portraits={
+			civilian={
+				large=GFX_portrait_Lord_Edward_Halifax
+			}
+			army={
+				small="GFX_idea_ENG_edward_halifax"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = ENG_edward_halifax
+			allowed  = {
+				original_tag  = ENG
+			}
+			available  = {
+				has_government  = democratic
+				has_completed_focus  = ENG_the_policy_of_appeasement
+				NOT = {
+					has_completed_focus  = ENG_end_the_policy_of_appeasement
+				}
+			}
+			traits  = {
+				smooth_talking_charmer
+			}
+			ai_will_do  = {
+				base = 1
 			}
 		}
 	}

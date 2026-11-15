@@ -14,6 +14,10 @@ NDefines.NCountry.AIR_SCORE_MULTIPLIER = 0.0						-- Based on number of planes (
 NDefines.NCountry.AIR_VOLUNTEER_PLANES_RATIO = 1.0				-- Ratio for volunteer planes available for sending in relation to sender air force (100%)
 NDefines.NCountry.AIR_VOLUNTEER_BASES_CAPACITY_LIMIT = 1.0		-- Ratio for volunteer planes available for sending in relation to receiver air base capacity (100%)
 
+-- Keep the recruitment queue cap above practical limits regardless of fielded manpower.
+NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 1000000000
+NDefines.NProduction.MIN_FIELD_TO_TRAINING_MANPOWER_RATIO = 0.0
+
 NDefines.NProduction.BASE_LICENSE_IC_COST = 0
 NDefines.NProduction.LICENSE_IC_COST_YEAR_INCREASE = 0
 NDefines.NProduction.LICENSE_EQUIPMENT_BASE_SPEED = 0

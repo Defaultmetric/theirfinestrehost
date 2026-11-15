@@ -212,9 +212,113 @@ IF = {
 
 set_variable = { var = eng_gateway_to_europe_influence value = 0 }
 
+### TFR_ENG_REWORK v3 (part core): variable-driven national spirits, 1936 values (contract_v3 addendum A13)
+### economy: The Slump
+set_variable = { ENG_eco_consumer_goods = 0.15 }
+set_variable = { ENG_eco_factory_output = -0.2 }
+set_variable = { ENG_eco_factory_output_total = -0.2 }
+set_variable = { ENG_eco_workshop_output = 0 }
+set_variable = { ENG_eco_total_war_output = 0 }
+set_variable = { ENG_eco_dockyard_output = -0.2 }
+set_variable = { ENG_eco_civ_construction = -0.25 }
+set_variable = { ENG_eco_mil_construction = -0.25 }
+set_variable = { ENG_eco_efficiency_cap = -0.07 }
+set_variable = { ENG_eco_efficiency_gain = 0 }
+set_variable = { ENG_eco_start_efficiency = 0 }
+set_variable = { ENG_eco_line_retention = 0 }
+set_variable = { ENG_eco_research = -0.15 }
+set_variable = { ENG_eco_trade_per_factory = 0 }
+set_variable = { ENG_eco_min_export = 0 }
+set_variable = { ENG_eco_lack_resources = 0 }
+set_variable = { ENG_eco_resources = 0 }
+set_variable = { ENG_eco_research_sharing = 0 }
+set_variable = { ENG_eco_special_project = 0 }
+add_dynamic_modifier = { modifier = ENG_economy_dyn }
+
+### pol: A Nation Tired of War
+set_variable = { ENG_pol_war_support = -0.1 }
+set_variable = { ENG_pol_stability = -0.1 }
+set_variable = { ENG_pol_political_power = -0.1 }
+set_variable = { ENG_pol_conscription = -0.30 }
+set_variable = { ENG_pol_operative_slot = 0 }
+set_variable = { ENG_pol_law_cost = 0 }
+set_variable = { ENG_pol_advisor_cost = 0 }
+set_rule = { can_create_factions = yes }
+add_dynamic_modifier = { modifier = ENG_pol_dyn }
+
+### army: Legacy of the Ten Year Rule
+set_variable = { ENG_army_attack = 0 }
+set_variable = { ENG_army_defence = -0.05 }
+set_variable = { ENG_army_org = -0.1 }
+set_variable = { ENG_army_supply = 0.05 }
+set_variable = { ENG_army_armor_attack = -0.2 }
+set_variable = { ENG_army_armor_defence = -0.15 }
+set_variable = { ENG_army_infantry_defence = -0.05 }
+set_variable = { ENG_army_artillery_attack = -0.1 }
+set_variable = { ENG_army_special_forces_cap = 0 }
+set_variable = { ENG_army_special_forces_attack = -0.1 }
+set_variable = { ENG_army_breakthrough = -0.05 }
+add_dynamic_modifier = { modifier = ENG_army_dyn }
+
+### air: A Biplane Air Force
+set_variable = { ENG_air_superiority = -0.1 }
+set_variable = { ENG_air_intercept = -0.1 }
+set_variable = { ENG_air_cas = -0.2 }
+set_variable = { ENG_air_strategic_bombing = -0.1 }
+set_variable = { ENG_air_naval_strike = -0.2 }
+set_variable = { ENG_air_night_penalty = 0.1 }
+set_variable = { ENG_air_range = -0.1 }
+set_variable = { ENG_air_ace = -0.25 }
+add_dynamic_modifier = { modifier = ENG_air_dyn }
+
+### navy: A Treaty Fleet
+set_variable = { ENG_navy_screen_defence = -0.05 }
+set_variable = { ENG_navy_escort_efficiency = -0.1 }
+set_variable = { ENG_navy_sub_detection = -0.05 }
+set_variable = { ENG_navy_sortie = -0.1 }
+set_variable = { ENG_navy_repair = -0.1 }
+set_variable = { ENG_navy_refit = 0 }
+set_variable = { ENG_navy_refit_cost = 0 }
+set_variable = { ENG_navy_invasion_capacity = -0.1 }
+add_dynamic_modifier = { modifier = ENG_navy_dyn }
+
+### r6 (A44 item 2): the navy's starting obsolete-equipment ideas (land and air add theirs in their own
+### history fragments; the navy part has none). Equipment lines: common/ideas/TFR_ENG_navy.txt
+add_ideas = { ENG_navy_eq_escorts_1 ENG_navy_eq_escort_aa ENG_navy_eq_capital_1 ENG_navy_eq_carrier_1 ENG_navy_eq_capital_cost ENG_navy_eq_carrier_cost }
+
+# TFR_ENG_REWORK: other parts' history lines are merged below
+
+# TFR_ENG_INTEGRATED by build3/tools/assemble3.py (do not edit this staged file by hand)
+
+# --- part bop (FRAG2/bop_history.txt, 1936 base) ---
+set_power_balance = {
+	id = ENG_whitehall_balance
+	left_side = ENG_bop_appeasers_side
+	right_side = ENG_bop_rearmers_side
+	set_value = 0.0
+}
+set_variable = { ENG_bop_push_cost = 50 }
+set_variable = { ENG_bop_campaign_cost = 75 }
+
+# --- part cabinet (FRAG2/cabinet_history.txt, 1936 base) ---
+set_variable = { ENG_cabinet_seats_max = 3 }
+set_variable = { ENG_cabinet_seats_used = 0 }
+recruit_character = ENG_stafford_cripps
+recruit_character = ENG_brendan_bracken
+recruit_character = ENG_anthony_eden
+recruit_character = ENG_edward_bridges
+
+# --- part politics (FRAG2/politics_history.txt, 1936 base) ---
+recruit_character = ENG_edward_halifax
+
+# --- part land (FRAG2/land_history.txt, 1936 base) ---
+add_ideas = { ENG_land_infantry_0 ENG_land_guns_0 ENG_land_armour_0 ENG_land_motor_0 }
+
+# --- part air (FRAG2/air_history.txt, 1936 base) ---
+add_ideas = { ENG_air_eq_small_a ENG_air_eq_medium_a ENG_air_eq_large_a }
+
+
 add_ideas = {
-	stiff_upper_lip
-	ENG_the_war_to_end_all_wars
 	george_v
 }
 	
@@ -308,6 +412,9 @@ if = {
 }
 
 1939.1.1 = {
+	set_country_flag = ENG_road_history_setup
+	# TFR_ENG_REWORK: other parts' history lines are merged below
+	# (round 7, A69 E1: the integrated 1939 lines are at the end of this block)
 
 	add_political_power = 1198
 	add_command_power = 100
@@ -334,17 +441,11 @@ if = {
 	remove_ideas = george_v #Dead
 
 	complete_national_focus = limited_rearmament_focus
-	complete_national_focus = air_defense_focus
-	complete_national_focus = radar_focus
-	complete_national_focus = shadow_scheme_focus
 	complete_national_focus = uk_empire_focus
-	complete_national_focus = uk_service_focus
 	complete_national_focus = uk_colonial_focus
 	complete_national_focus = uk_mediterranean_focus
-	complete_national_focus = uk_asia_focus
-	complete_national_focus = uk_commonwealth_focus
 	complete_national_focus = uk_industrial_focus
-	complete_national_focus = ENG_vickers_experimental_facility_focus
+	complete_national_focus = shadow_scheme_focus
 	complete_national_focus = ENG_steady_as_she_goes
 
 	give_guarantee = NPO
@@ -521,6 +622,107 @@ if = {
 	}
 
 	set_convoys = 200
+
+	# TFR_ENG_REWORK: the integrated 1939 lines (after REPO's completions: exact whether or not rewards run)
+
+	### Integrator (assemble3.py, round 4): legal completed path for the 1939 bookmark in the v3 tree
+	### (REPO's completions above stay, except uk_service_focus / uk_asia_focus / uk_commonwealth_focus, hidden
+	### legacy in v3, which assemble3.py removed)
+	complete_national_focus = ENG_the_defence_white_paper
+	complete_national_focus = ENG_the_national_government
+	complete_national_focus = ENG_the_policy_of_appeasement
+	complete_national_focus = ENG_avoid_a_constitutional_crisis
+	complete_national_focus = ENG_reform_the_civil_service
+	complete_national_focus = ENG_accepting_rhineland_remilitarization
+	complete_national_focus = ENG_treasury_control
+	complete_national_focus = ENG_the_coronation
+	complete_national_focus = ENG_the_chamberlain_ministry
+	complete_national_focus = ENG_buy_time
+	complete_national_focus = ENG_allow_the_anschluss
+	complete_national_focus = ENG_peace_for_our_time
+	complete_national_focus = ENG_home_defence
+	complete_national_focus = air_defense_focus
+	complete_national_focus = radar_focus
+	complete_national_focus = ENG_cheap_money
+	complete_national_focus = ENG_invest_in_the_construction_sector
+	complete_national_focus = ENG_treasury_orthodoxy
+	complete_national_focus = ENG_the_defence_loans_act
+	complete_national_focus = ENG_coal_and_steel
+	122 = {
+		add_resource = { type = coal amount = 16 }
+		add_resource = { type = steel amount = 12 }
+	}
+	complete_national_focus = ENG_steady_production
+	complete_national_focus = ENG_modern_machine_tools
+	complete_national_focus = ENG_aero_engine_shadow_factories
+	complete_national_focus = general_rearmament_focus
+	complete_national_focus = air_rearmament_focus
+	complete_national_focus = aircraft_production_focus
+	complete_national_focus = ENG_vickers_experimental_facility_focus
+	complete_national_focus = ENG_army_rearmament_focus
+	complete_national_focus = ENG_the_hore_belisha_reforms
+	complete_national_focus = ENG_motorized_focus
+
+	# --- part bop (FRAG2/bop_history.txt, 1939.1.1) ---
+	set_power_balance = {
+		id = ENG_whitehall_balance
+		left_side = ENG_bop_appeasers_side
+		right_side = ENG_bop_rearmers_side
+		set_value = -0.15
+	}
+
+	# --- part politics (FRAG2/politics_history.txt, 1939.1.1) ---
+	set_variable = { ENG_pol_law_cost = -0.25 }
+	set_variable = { ENG_pol_advisor_cost = -0.25 }
+
+	# --- part land (FRAG2/land_history.txt, 1939.1.1) ---
+	swap_ideas = { remove_idea = ENG_land_infantry_0 add_idea = ENG_land_infantry_1 }
+	swap_ideas = { remove_idea = ENG_land_motor_0 add_idea = ENG_land_motor_1 }
+
+	# --- part air (FRAG2/air_history.txt, 1939.1.1) ---
+	remove_ideas = ENG_air_eq_small_a
+	add_ideas = ENG_air_eq_small_c
+
+	### Computed (A33): core's 1936 start + the add_to_variable lines of the completed rewards
+	set_variable = { ENG_air_intercept = -0.05 }
+	set_variable = { ENG_army_infantry_defence = 0 }
+	set_variable = { ENG_army_org = 0 }
+	set_variable = { ENG_army_supply = 0 }
+	set_variable = { ENG_eco_civ_construction = 0.1 }
+	set_variable = { ENG_eco_consumer_goods = -0.15 }
+	set_variable = { ENG_eco_dockyard_output = -0.1 }
+	set_variable = { ENG_eco_efficiency_cap = 0 }
+	set_variable = { ENG_eco_efficiency_gain = 0.1 }
+	set_variable = { ENG_eco_factory_output = -0.05 }
+	set_variable = { ENG_eco_factory_output_total = -0.05 }
+	set_variable = { ENG_eco_mil_construction = -0.2 }
+	set_variable = { ENG_eco_research = 0.05 }
+	set_variable = { ENG_eco_start_efficiency = 0.05 }
+	set_variable = { ENG_pol_advisor_cost = -0.25 }
+	set_variable = { ENG_pol_law_cost = -0.25 }
+	set_variable = { ENG_pol_operative_slot = 1 }
+	set_variable = { ENG_pol_political_power = 0 }
+	set_variable = { ENG_pol_stability = 0 }
+	set_variable = { ENG_pol_war_support = 0 }
+	# spirit economy: not repaired on this path; the rename a completed reward ran waits (copy 2)
+	set_variable = { ENG_economy_pending_copy = 2 }
+	# spirit pol: starting penalties repaired on this path -> copy 1
+	set_variable = { ENG_pol_copy = 1 }
+	remove_dynamic_modifier = { modifier = ENG_pol_dyn }
+	add_dynamic_modifier = { modifier = ENG_pol_base_dyn }
+	# flags of the completed rewards that later effects read
+	set_country_flag = ENG_special_area_tyneside_done
+	set_country_flag = ENG_special_area_south_wales_done
+	# the permanent reward ideas of the completed path (round 3 rule; timed ideas have expired)
+	add_ideas = {
+		wartime_industry_focus	# shadow_scheme_focus
+		british_austerity_idea	# general_rearmament_focus
+		ENG_air_fighter_discount	# aircraft_production_focus
+	}
+	# no MIO trait: no focus of this path completes one (engine_a #3 / A33)
+	# balance of power: set by the bop part above (-0.15 = the path's pushes)
+	clr_country_flag = ENG_road_history_setup
+	# TFR_ENG_REWORK: end of the integrated 1939 lines (the end of the 1939.1.1 block follows)
 }
 
 set_politics = {

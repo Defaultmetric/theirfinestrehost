@@ -1,0 +1,183 @@
+# TFR UK rework v3, part navy, round 6 (A44): the navy's EQUIPMENT REPAIR LAYER, the same with and without Arms Against Tyranny.
+# Round 8 (one visible spirit per service): every idea here is in the vanilla category hidden_ideas (VAN common/idea_tags/
+# 00_idea.txt), so none is drawn as a national spirit; the navy spirit (ENG_navy_dyn and its renamed copies) prints their
+# lines through custom_modifier_tooltip = ENG_navy_equipment_tt (scripted loc TFR_ENG_navy_scripted_loc.txt, written by
+# navy_work/gen_navy_loc.py, which asserts its texts against this file). Every swap in a focus is inside hidden_effect.
+# Each family starts in history (core: add_ideas in the 1936 block) with NEGATIVE equipment bonuses. Per family and stat:
+# start + repairs = 0 on each fork side; the other fork arm keeps its malus.
+# Round 8 (commanders behind the fork, design r8/content/2_commanders.md C6): The Battle Fleet and Naval Aviation no longer
+# swap; their anti-air +0.05 moves onto the side's navy chief (Pound: ENG_trait_battle_fleet, Cunningham:
+# ENG_trait_naval_aviation, common/country_leader/TFR_ENG_navy_traits.txt). The chains are re-keyed so that every later
+# step keeps its own size: capital_2 / capital_3 / capital_4 and carrier_3 redefined (one change). End: capital / carrier
+# anti-air -0.05 in the idea, 0 with the man.
+# Writers: escorts 1->2 uk_destroyer_focus (light gun), 2->3 ENG_a_s_warfare (sub detection), 3->4
+#   ENG_western_approaches_command (torpedo; round 7, A69 item 3), 4->gone ENG_anti_submarine_training_school (sub attack);
+#   escort AA gone uk_waves_focus; capital 1->2 ENG_whale_island_gunnery_school (guns), 2->3 ENG_the_line_of_battle (HP),
+#   3->4 ENG_fleet_air_defence (AA, 4 kept); carrier 1->2 ENG_the_inskip_award (AA), 2->3 ENG_strike_from_the_sea (naval
+#   strike, 3 kept). No other source; no positive equipment line anywhere.
+# Round 8 (folded service rewards): ENG_navy_convoy_discount (uk_convoy_focus) and ENG_navy_shipping_routes_discount
+#   (ENG_secure_the_imperial_shipping_routes) are hidden ENG copies of REPO's british_convoy_discount and
+#   ENG_secure_the_imperial_shipping_routes (common/ideas/britain.txt), same build-cost lines; REPO's ideas are left unused.
+# Round 9 (D6): every equipment malus doubled to 10 % (anti-air stays 10 %; carrier anti-air -15 %, so that The Inskip Award
+#   repairs 10 % and Cunningham the last 5 %); new hull-strength lines (escorts, carriers) so that each step repairs a 10 % pair;
+#   writers re-keyed: escorts 1->2 Destroyer (light gun), 2->3 A/S Warfare (sub attack + sub detection), 3->4 Western
+#   Approaches (torpedo), 4->gone A/S Training School (hull strength); carrier 1->2 Inskip (AA + hull strength), 2->3 Strike
+#   from the Sea (naval strike). New: ENG_navy_eq_capital_cost / ENG_navy_eq_carrier_cost (+10 % build cost on heavy /
+#   carrier hulls, started by core, removed by the fork focus of that side).
+ideas = {
+	hidden_ideas = {
+		### Treaty Escorts (screens)
+		ENG_navy_eq_escorts_1 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				screen_ship = { lg_attack = -0.10 torpedo_attack = -0.10 sub_attack = -0.10 sub_detection = -0.10 max_strength = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_escorts_2 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				screen_ship = { torpedo_attack = -0.10 sub_attack = -0.10 sub_detection = -0.10 max_strength = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_escorts_3 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				screen_ship = { torpedo_attack = -0.10 max_strength = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_escorts_4 = {	# round 9: after Western Approaches Command (torpedo); the Anti-Submarine Training School removes it (hull strength)
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				screen_ship = { max_strength = -0.10 instant = yes }
+			}
+		}
+		### Escort anti-air
+		ENG_navy_eq_escort_aa = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				screen_ship = { anti_air_attack = -0.10 instant = yes }
+			}
+		}
+		### Treaty Battleships (capital ships)
+		ENG_navy_eq_capital_1 = {
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				capital_ship = { anti_air_attack = -0.10 hg_attack = -0.10 lg_attack = -0.10 armor_value = -0.10 max_strength = -0.10 instant = yes }	# round 9 pass 3 (addendum C navy 3): + armour -10 %, repaired by Whale Island
+			}
+		}
+		ENG_navy_eq_capital_2 = {	# round 8 (C6 re-key): after Whale Island
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				capital_ship = { anti_air_attack = -0.10 max_strength = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_capital_3 = {	# round 8 (C6 re-key): after The Line of Battle
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				capital_ship = { anti_air_attack = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_capital_4 = {	# round 8 (C6 re-key): after Fleet Air Defence; kept for good (Pound carries the last +0.05)
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				capital_ship = { anti_air_attack = -0.05 instant = yes }
+			}
+		}
+		### Treaty Carriers (carrier hulls and their aircraft)
+		ENG_navy_eq_carrier_1 = {
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				carrier = { anti_air_attack = -0.15 max_strength = -0.10 instant = yes }
+				cv_small_plane_airframe = { naval_strike_attack = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_carrier_2 = {	# after The Inskip Award (round 8, C6 re-key: definition unchanged)
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				carrier = { anti_air_attack = -0.05 instant = yes }
+				cv_small_plane_airframe = { naval_strike_attack = -0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_carrier_3 = {	# round 8 (C6 re-key): after Strike from the Sea; kept for good (Cunningham carries the last +0.05)
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				carrier = { anti_air_attack = -0.05 instant = yes }
+			}
+		}
+		### Round 9 (D6): starting +10 % production cost on one ship class per fork side, removed by that side's fork focus
+		ENG_navy_eq_capital_cost = {	# uk_battleship_focus removes it
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_heavy = { build_cost_ic = 0.10 instant = yes }
+			}
+		}
+		ENG_navy_eq_carrier_cost = {	# uk_carrier_focus removes it
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_carrier = { build_cost_ic = 0.10 instant = yes }
+			}
+		}
+		### Round 8: folded service rewards (hidden copies of REPO's visible ideas, same lines)
+		ENG_navy_convoy_discount = {	# = REPO british_convoy_discount (uk_convoy_focus)
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_light = { build_cost_ic = -0.1 instant = yes }
+				convoy = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+		ENG_navy_shipping_routes_discount = {	# = REPO ENG_secure_the_imperial_shipping_routes (the focus of that name)
+			picture = generic_coastal_defense_ships
+			allowed = { always = no }
+			allowed_civil_war = { NOT = { has_government = communism } }
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_cruiser = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+	}
+}

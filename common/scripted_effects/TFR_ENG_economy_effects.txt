@@ -1,0 +1,249 @@
+### TFR UK rework v3, part economy: scripted effects. Scope: ENG (country).
+### Every grant puts the factory in a fully controlled British home core state that has room and adds one
+### building slot with it (the slot pays for itself), and falls back to an offsite building when no such state exists.
+### Round 8 (A71): the Gun Programme's line (ENG_eco_war_line_gun) and the Arsenal's line are plain reward lines, called by
+### the focus when it completes; no owed flag, no payer, no world-state trigger. ENG_refresh_modifiers is core's
+### (TFR_ENG_core_effects.txt loads first).
+
+# +1 civilian factory and +1 building slot (Special Areas first), or +1 offsite civilian factory.
+ENG_economy_grant_civ = {
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 131 133 122 132 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = industrial_complex level = 1 }
+	}
+}
+
+# +1 military factory and +1 building slot (the Midlands and the North-west first), or +1 offsite military factory.
+ENG_economy_grant_mil = {
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 128 132 338 133 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = arms_factory level = 1 }
+	}
+}
+
+# ---- the Gun Programme's line (round 8, A71: paid by the focus when it completes; the other former wartime lines are
+# plain add_to_variable lines in their focuses, written by gen_focuses.py)
+# Round 6 (PE-13): Machine Tools (no factories now), Prepare (military construction +10 % at once) and the Railway
+# Workshops' "+2 military factories" are gone, and with them ENG_economy_grant_mil_2 (no caller).
+# Round 6 (A60): the wartime wing's head lost its war gate, so its war-economy lines moved here (supply, dispersal,
+# transport, gun, tank); sizes unchanged.
+# ENG_the_gun_programme: +2 military factories and +2 slots in one home core state with room, else offsite
+# (balance r6: 2 -> 1; round 9, contract 5.4: 1 -> 2)
+ENG_eco_war_line_gun = {
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 128 132 338 133 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+}
+
+# ---- the 1941 pair's line (round 8, A71): paid by the focus when it completes
+# ENG_the_arsenal_of_britain: +6 military factories (3 x 2, each pair with its slots), else offsite
+# (balance r6: 6 -> 8; balance r8: 8 -> 2; round 9, contract 5.4: 2 -> 6 at 35 days)
+ENG_eco_law_line_arsenal = {
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 128 132 338 133 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 128 132 338 133 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	if = {
+		limit = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 128 132 338 133 }
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				is_in_home_area = yes
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	else = {
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+}
+
+# round 8 (A71): ENG_eco_pay_war_lines (the payer of event tfr_eng_economy.4) is removed with the owed lines.

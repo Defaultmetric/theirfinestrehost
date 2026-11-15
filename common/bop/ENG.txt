@@ -1,0 +1,161 @@
+###########################################
+### TFR - United Kingdom: Whitehall Balance (part bop, version 3, round 6)
+### Appeasers (left, negative) vs Rearmers (right, positive)
+### Modifiers only: no events, no leader changes, no civil war.
+### on_activate / on_deactivate only swap the side gfx (DEN pattern).
+### Activated from history (1936: 0.0 = centre, 1939: -0.20 = the 1939 path's pushes).
+### Round 4 (contract_v3_addendum A30, audit F4/F10, exploit_stack 5):
+###   - the centre range gives nothing;
+###   - no range gives war support (the laws are set by the focus tree, A24 target 6);
+###   - the Appeasers trade military construction for civilian construction and political power, so every
+###     Appeasers range costs military construction in 1937-38; the Rearmers trade stability and consumer goods
+###     for military construction and recruitable population;
+### Round 6 (round6_decisions A49, round-5 what-if p_rearm): the Rearmers side is not a net loss from mid-1938:
+###     no consumer-goods line on the high range; stability -3 % / -3 % / -5 % (was -5 / -5 / -10);
+###   - every line here is outside the core's capped variables and is listed for the extended ledger (A24) in
+###     fragments/bop_manifest.md. Hand source: edit this file directly (no patch script).
+###########################################
+
+ENG_whitehall_balance = {
+	initial_value = 0
+	left_side = ENG_bop_appeasers_side
+	right_side = ENG_bop_rearmers_side
+	decision_category = ENG_whitehall_balance_category
+
+	#### CENTRE ####
+	range = {
+		id = ENG_bop_centre_range
+		min = -0.1
+		max = 0.1
+		modifier = {
+		}
+		on_activate = {
+		}
+		on_deactivate = {
+		}
+	}
+
+	#### APPEASERS ####
+	side = {
+		id = ENG_bop_appeasers_side
+		icon = GFX_bop_DEN_welfare_side
+
+		range = {
+			id = ENG_bop_appeasers_low_range
+			min = -0.4
+			max = -0.1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+
+				production_speed_arms_factory_factor = -0.05
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = ENG_bop_appeasers_mid_range
+			min = -0.7
+			max = -0.4
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+				political_power_factor = 0.1
+
+				production_speed_arms_factory_factor = -0.1
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = ENG_bop_appeasers_high_range
+			min = -1
+			max = -0.7
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				political_power_factor = 0.1
+				stability_factor = 0.05
+
+				production_speed_arms_factory_factor = -0.1
+				conscription_factor = -0.05
+			}
+			on_activate = {
+				set_power_balance_gfx = {
+					id = ENG_whitehall_balance
+					side = ENG_bop_appeasers_side
+					gfx = GFX_bop_DEN_welfare_improved_side
+				}
+			}
+			on_deactivate = {
+				set_power_balance_gfx = {
+					id = ENG_whitehall_balance
+					side = ENG_bop_appeasers_side
+					gfx = GFX_bop_DEN_welfare_side
+				}
+			}
+		}
+	}
+
+	#### REARMERS ####
+	side = {
+		id = ENG_bop_rearmers_side
+		icon = GFX_bop_DEN_warfare_side
+
+		range = {
+			id = ENG_bop_rearmers_low_range
+			min = 0.1
+			max = 0.4
+			modifier = {
+				production_speed_arms_factory_factor = 0.05
+
+				stability_factor = -0.03
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = ENG_bop_rearmers_mid_range
+			min = 0.4
+			max = 0.7
+			modifier = {
+				production_speed_arms_factory_factor = 0.05
+				conscription_factor = 0.05
+
+				stability_factor = -0.03
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = ENG_bop_rearmers_high_range
+			min = 0.7
+			max = 1
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				conscription_factor = 0.1
+
+				stability_factor = -0.05
+			}
+			on_activate = {
+				set_power_balance_gfx = {
+					id = ENG_whitehall_balance
+					side = ENG_bop_rearmers_side
+					gfx = GFX_bop_DEN_warfare_improved_side
+				}
+			}
+			on_deactivate = {
+				set_power_balance_gfx = {
+					id = ENG_whitehall_balance
+					side = ENG_bop_rearmers_side
+					gfx = GFX_bop_DEN_warfare_side
+				}
+			}
+		}
+	}
+}

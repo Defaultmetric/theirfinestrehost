@@ -15,8 +15,17 @@ ENG_the_bevin_boys_decision_category =
 		available = {
 		
 			has_idea = ENG_the_bevin_boys_1 
-				
+			
+			num_of_civilian_factories_available_for_projects > 2
 			NOT = { has_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag }
+		}
+
+		cancel_trigger = {
+			NOT = { has_idea = ENG_the_bevin_boys_1 }
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag
 		}
 
 		days_remove = 90
@@ -62,8 +71,17 @@ ENG_the_bevin_boys_decision_category =
 		available = {
 		
 			has_idea = ENG_the_bevin_boys_1 
-				
+			
+			num_of_civilian_factories_available_for_projects > 2
 			NOT = { has_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag }
+		}
+
+		cancel_trigger = {
+			NOT = { has_idea = ENG_the_bevin_boys_1 }
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag
 		}
 
 		days_remove = 90
@@ -109,8 +127,17 @@ ENG_the_bevin_boys_decision_category =
 		available = {
 		
 			has_idea = ENG_the_bevin_boys_1 
-				
+			
+			num_of_civilian_factories_available_for_projects > 2
 			NOT = { has_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag }
+		}
+
+		cancel_trigger = {
+			NOT = { has_idea = ENG_the_bevin_boys_1 }
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag
 		}
 
 		days_remove = 90
@@ -156,8 +183,17 @@ ENG_the_bevin_boys_decision_category =
 		available = {
 		
 			has_idea = ENG_the_bevin_boys_1 
-				
+			
+			num_of_civilian_factories_available_for_projects > 2
 			NOT = { has_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag }
+		}
+
+		cancel_trigger = {
+			NOT = { has_idea = ENG_the_bevin_boys_1 }
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag
 		}
 
 		days_remove = 90
@@ -202,7 +238,14 @@ ENG_the_bevin_boys_decision_category =
 
 		available = {
 		
-			has_idea = ENG_the_bevin_boys_1 
+			OR = {
+				has_idea = ENG_the_bevin_boys_1
+				has_idea = ENG_the_bevin_boys_2_mill
+				has_idea = ENG_the_bevin_boys_2_civ
+				has_idea = ENG_the_bevin_boys_2_dockyard
+				has_idea = ENG_the_bevin_boys_2_fighter
+			}
+			num_of_civilian_factories_available_for_projects > 2
 			has_tech = improved_small_airframe 
 			has_tech = engines_3
 			NOT = { has_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag }
@@ -213,7 +256,29 @@ ENG_the_bevin_boys_decision_category =
 		fire_only_once = yes
 
 		visible = {
-			has_idea = ENG_the_bevin_boys_1
+			OR = {
+				has_idea = ENG_the_bevin_boys_1
+				has_idea = ENG_the_bevin_boys_2_mill
+				has_idea = ENG_the_bevin_boys_2_civ
+				has_idea = ENG_the_bevin_boys_2_dockyard
+				has_idea = ENG_the_bevin_boys_2_fighter
+			}
+		}
+
+		cancel_trigger = {
+			NOT = {
+				OR = {
+						has_idea = ENG_the_bevin_boys_1
+						has_idea = ENG_the_bevin_boys_2_mill
+						has_idea = ENG_the_bevin_boys_2_civ
+						has_idea = ENG_the_bevin_boys_2_dockyard
+						has_idea = ENG_the_bevin_boys_2_fighter
+				}
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_the_bevin_boys_upgrade_in_progress_flag
 		}
 
 		cost = 50
@@ -227,7 +292,6 @@ ENG_the_bevin_boys_decision_category =
 		}
 
 		remove_effect = {
-			set_country_flag = { flag = ENG_the_bevin_boys_level_2_flag value = 1 } 
 		
 				
 			add_tech_bonus = {
@@ -9161,6 +9225,7 @@ ENG_move_to_secure_the_dominions = {
 ENG_imperial_conference_decision = {
 	
 	ENG_imperial_conference_decision = {
+		allowed = { always = no }	# TFR_ENG_REWORK (v1 review #61/#67)
 
 		icon = generic_political_discourse
 		
@@ -9228,7 +9293,7 @@ ENG_imperial_conference_decision = {
 		icon = eng_trade_unions_support
 
 		allowed = {
-			tag = ENG
+			always = no	# TFR_ENG_REWORK (v1 review #61/#67), was: tag = ENG
 		}
 
 		available = {
@@ -9259,7 +9324,7 @@ ENG_imperial_conference_decision = {
 		icon = eng_trade_unions_support
 
 		allowed = {
-			tag = ENG
+			always = no	# TFR_ENG_REWORK (v1 review #61/#67), was: tag = ENG
 		}
 
 		available = {
@@ -9290,7 +9355,7 @@ ENG_imperial_conference_decision = {
 		icon = eng_trade_unions_support
 
 		allowed = {
-			tag = ENG
+			always = no	# TFR_ENG_REWORK (v1 review #61/#67), was: tag = ENG
 		}
 
 		available = {
@@ -9321,7 +9386,7 @@ ENG_imperial_conference_decision = {
 		icon = eng_trade_unions_support
 
 		allowed = {
-			tag = ENG
+			always = no	# TFR_ENG_REWORK (v1 review #61/#67), was: tag = ENG
 		}
 
 		available = {
@@ -9353,7 +9418,7 @@ ENG_imperial_conference_decision = {
 		icon = eng_imperial_federation
 
 		allowed = {
-			tag = ENG
+			always = no	# TFR_ENG_REWORK (v1 review #61/#67), was: tag = ENG
 		}
 
 		available = {

@@ -109,11 +109,15 @@ anti_tank_frontline = {
      
 
     effect = {
-        add_tech_bonus = {
-            name = SUBDOCTRINE_ANTI_TANK_FRONT
-            bonus = 1
-            uses = 1
-            category = cat_anti_tank
+        if = {
+            limit = { NOT = { has_country_flag = TFR_anti_tank_frontline_bonus_granted } }
+            add_tech_bonus = {
+                name = SUBDOCTRINE_ANTI_TANK_FRONT
+                bonus = 1
+                uses = 1
+                category = cat_anti_tank
+            }
+            hidden_effect = { set_country_flag = TFR_anti_tank_frontline_bonus_granted }
         }
     }
 

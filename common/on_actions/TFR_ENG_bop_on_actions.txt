@@ -1,0 +1,34 @@
+###########################################
+### TFR - United Kingdom: Whitehall Balance on_actions (part bop; also hosts the politics part's war hook)
+### Hand source (round 4): edit this file directly.
+### Round 6: the weekly cost refresh is gone (PE-17: the two costs are constants, set once in history); the
+### automatic End skips while End is the focus in progress (PE-10).
+###########################################
+
+on_actions = {
+	on_weekly_ENG = {
+		effect = {
+			ENG_bop_update_wartime_drift = yes
+
+			# Round 4 (contract_v3_addendum A30): at war with a major, End the Policy of Appeasement completes itself
+			# with its reward (complete_national_focus runs the completion_reward and does not interrupt the focus in
+			# progress). Once only: the flag is set before the focus is completed, and a completed focus never matches
+			# the limit again. The War Cabinet and the Ministry of Supply only test has_completed_focus, so they open.
+			if = {
+				limit = {
+					has_war_with_major = yes
+					NOT = { has_completed_focus = ENG_end_the_policy_of_appeasement }
+					NOT = { has_country_flag = ENG_end_of_appeasement_by_war }
+					NOT = {
+						focus_progress = {
+							focus = ENG_end_the_policy_of_appeasement
+							progress > 0
+						}
+					}
+				}
+				set_country_flag = ENG_end_of_appeasement_by_war
+				complete_national_focus = ENG_end_the_policy_of_appeasement
+			}
+		}
+	}
+}

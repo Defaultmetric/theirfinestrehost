@@ -1,0 +1,34 @@
+### TFR UK rework v3, part economy: events of the Recovery branch.
+
+add_namespace = tfr_eng_economy
+
+# The American Account Falls Due (single option). Fired 730 days (two years) after ENG_utilize_american_aid;
+# the debt then runs for 730 days (two years). The focus tooltip says "Two years later, for two years:".
+# Round 6 (PE-12): the settlement decision is gone; the debt runs its full term.
+country_event = {
+	id = tfr_eng_economy.3
+	title = tfr_eng_economy.3.t
+	desc = tfr_eng_economy.3.d
+	picture = GFX_report_event_generic_stock_traders
+
+	is_triggered_only = yes
+
+	option = {
+		name = tfr_eng_economy.3.a
+		add_timed_idea = { idea = ENG_american_debt days = 730 }
+	}
+}
+
+# Round 8 (A71): event tfr_eng_economy.4 (the hidden payer of the owed wartime / 1941 lines) is removed; those lines
+# pay when their focus completes.
+
+# The Building Boom begins two years after the construction focus.
+country_event = {
+	id = tfr_eng_economy.5
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		add_timed_idea = { idea = ENG_building_boom days = 365 }
+	}
+}

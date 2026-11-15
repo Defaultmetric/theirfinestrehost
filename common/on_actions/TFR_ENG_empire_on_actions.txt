@@ -1,0 +1,23 @@
+###########################################################################
+# TFR UK rework - part `empire` (version 3 round 2)
+###########################################################################
+
+on_actions = {
+
+	# Weekly book-keeping of the Commonwealth investment and the Imperial Requisitions (per tag, no map loop):
+	# resume an old save's suspended partner / rebuild, recount the obligations, clear the bookings of a vanished
+	# dominion, lapse Workshop of the World if needed (D21: no suspension, no faction or player test).
+	on_weekly_ENG = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = ENG_partnership_chosen
+						has_country_flag = ENG_britain_alone_chosen
+					}
+				}
+				ENG_empire_weekly_sweep = yes
+			}
+		}
+	}
+}

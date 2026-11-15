@@ -1,0 +1,35 @@
+###########################################################################
+# TFR UK rework - part `empire` (version 3 round 2)
+# Notifications only: one option, no consent, nothing depends on the answer.
+###########################################################################
+
+add_namespace = tfr_eng_empire
+
+# To the partner: a step of British investment has arrived (the factories are already built).
+country_event = {
+	id = tfr_eng_empire.1
+	title = tfr_eng_empire.1.t
+	desc = tfr_eng_empire.1.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = tfr_eng_empire.1.a
+	}
+}
+
+# To the UK: requisitions released (D21: cannot fire any more, since only a vanished dominion is released and nothing
+# is then given back; kept inert).
+country_event = {
+	id = tfr_eng_empire.5
+	title = tfr_eng_empire.5.t
+	desc = tfr_eng_empire.5.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = tfr_eng_empire.5.a
+	}
+}

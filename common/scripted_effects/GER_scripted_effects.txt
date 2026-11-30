@@ -1214,7 +1214,20 @@ GER_seize_gold_reserves_in_europe_peacefully = { #This will only work when ROOT 
 					set_state_flag = GER_seize_gold_reserves_state_flag
 				}
 			}
-
+			if = {
+				limit = {
+					FROM = { original_tag = FAU }
+					add_to_temp_variable = { occupied_state_num_factory = 20 }
+				}
+				subtract_from_temp_variable = { occupied_state_num_factory = GER_reduce_russian_CG_bonus }
+			}
+			if = {
+				limit = {
+					FROM = { original_tag = FCZ }
+					add_to_temp_variable = { occupied_state_num_factory = 30 }
+				}
+				subtract_from_temp_variable = { occupied_state_num_factory = GER_reduce_russian_CG_bonus }
+			}
 			ROOT = {			
 				divide_temp_variable = { occupied_state_num_factory = 200 } #This is necessary since a single factory will increase the occupied_state_num_factory number to 1, which in turn translates to -100% when subtracting from the Consumer Goods. Dividing it by 100 here will give you 1% instead, which is more like what we want.
 				multiply_temp_variable = { occupied_state_num_factory = -1 }

@@ -5322,167 +5322,167 @@ on_actions = {
 				
 			}
 		}
-		#MEFO BILLS AND ECONOMY OF CONQUEST MODIFIER
-		effect = {
-			if = {
-				limit = {
-					ROOT = { #New Controller
-						original_tag = GER
-						OR = {
-							has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
-							has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
-						}
-						FROM.FROM = {
-							NOT = {
-								is_core_of = PREV
-							}
-						}
-					}
-				}
-				add_to_variable = { GER_num_of_occupied_states = 1 }
-				if = {
-					limit = { #Advance to Level 1 Occupied States
-						GER_occupied_states_level_1 = yes
-					}
-					if = {
-						limit = {
-							check_variable = { GER_num_of_occupied_states_level < 1 }
-						}
-						add_to_variable = { GER_num_of_occupied_states_level = 1 }
-						add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states }
-					}
-				}
-				else_if = {
-					limit = { #Advance to Level 2 Occupied States
-						GER_occupied_states_level_2 = yes
-					}
-					if = {
-						limit = {
-							check_variable = { GER_num_of_occupied_states_level < 2 }
-						}
-						add_to_variable = { GER_num_of_occupied_states_level = 1 }
-						add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
-					}
-				}
-				else_if = {
-					limit = { #Advance to Level 3 Occupied States
-						GER_occupied_states_level_3 = yes						
-					}
-					if = {
-						limit = {
-							check_variable = { GER_num_of_occupied_states_level < 3 }
-						}
-						add_to_variable = { GER_num_of_occupied_states_level = 1 }
-						add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
-					}
-				}
-				else_if = {
-					limit = { #Advance to Level 4 Occupied States
-						GER_occupied_states_level_4 = yes
-					}
-					if = {
-						limit = {
-							check_variable = { GER_num_of_occupied_states_level < 4 }
-						}
-						add_to_variable = { GER_num_of_occupied_states_level = 1 }
-						add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
-					}
-				}
-				else_if = {
-					limit = { #Much wow, so large empire, plz advance to Level 5 Occupied States
-						GER_occupied_states_level_5 = yes
-					}
-					if = {
-						limit = {
-							check_variable = { GER_num_of_occupied_states_level < 5 }
-						}
-						add_to_variable = { GER_num_of_occupied_states_level = 1 }
-						add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
-					}
-				}
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					FROM = { #Old Controller
-						original_tag = GER
-						OR = {
-							has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
-							has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
-						}
-						FROM.FROM = {
-							NOT = {
-								is_core_of = PREV
-							}
-						}
-					}
-				}
-				FROM = { 
-					subtract_from_variable = { GER_num_of_occupied_states = 1 }
-					if = {
-						limit = { #no wow, so smol empire, get outta here and return to level 0
-							GER_occupied_states_level_0 = yes
-						}
-						if = {
-							limit = {
-								check_variable = { GER_num_of_occupied_states_level > 0 }
-							}
-							set_variable = { GER_num_of_occupied_states_level = 0 }
-							subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states }
-						}
-					}
-					else_if = {
-						limit = { #Return to Level 1 Occupied States
-							GER_occupied_states_level_1 = yes
-						}
-						if = {
-							limit = {
-								check_variable = { GER_num_of_occupied_states_level > 1 }
-							}
-							set_variable = { GER_num_of_occupied_states_level = 1 }
-							subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
-						}
-					}
-					else_if = {
-						limit = { #Return to Level 2 Occupied States
-							GER_occupied_states_level_2 = yes						
-						}
-						if = {
-							limit = {
-								check_variable = { GER_num_of_occupied_states_level > 2 }
-							}
-							set_variable = { GER_num_of_occupied_states_level = 2 }
-							subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
-						}
-					}
-					else_if = {
-						limit = { #Return to Level 3 Occupied States
-							GER_occupied_states_level_3 = yes
-						}
-						if = {
-							limit = {
-								check_variable = { GER_num_of_occupied_states_level >3 }
-							}
-							set_variable = { GER_num_of_occupied_states_level = 3 }
-							subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
-						}
-					}
-					else_if = {
-						limit = { #Return to Level 4 Occupied States
-							GER_occupied_states_level_4 = yes
-						}
-						if = {
-							limit = {
-								check_variable = { GER_num_of_occupied_states_level > 4 }
-							}
-							set_variable = { GER_num_of_occupied_states_level = 4 }
-							subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
-						}
-					}
-				}
-			}
-		}
+		# #MEFO BILLS AND ECONOMY OF CONQUEST MODIFIER
+		# effect = {
+		# 	if = {
+		# 		limit = {
+		# 			ROOT = { #New Controller
+		# 				original_tag = GER
+		# 				OR = {
+		# 					has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+		# 					has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+		# 				}
+		# 				FROM.FROM = {
+		# 					NOT = {
+		# 						is_core_of = PREV
+		# 					}
+		# 				}
+		# 			}
+		# 		}
+		# 		add_to_variable = { GER_num_of_occupied_states = 1 }
+		# 		if = {
+		# 			limit = { #Advance to Level 1 Occupied States
+		# 				GER_occupied_states_level_1 = yes
+		# 			}
+		# 			if = {
+		# 				limit = {
+		# 					check_variable = { GER_num_of_occupied_states_level < 1 }
+		# 				}
+		# 				add_to_variable = { GER_num_of_occupied_states_level = 1 }
+		# 				add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states }
+		# 			}
+		# 		}
+		# 		else_if = {
+		# 			limit = { #Advance to Level 2 Occupied States
+		# 				GER_occupied_states_level_2 = yes
+		# 			}
+		# 			if = {
+		# 				limit = {
+		# 					check_variable = { GER_num_of_occupied_states_level < 2 }
+		# 				}
+		# 				add_to_variable = { GER_num_of_occupied_states_level = 1 }
+		# 				add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
+		# 			}
+		# 		}
+		# 		else_if = {
+		# 			limit = { #Advance to Level 3 Occupied States
+		# 				GER_occupied_states_level_3 = yes						
+		# 			}
+		# 			if = {
+		# 				limit = {
+		# 					check_variable = { GER_num_of_occupied_states_level < 3 }
+		# 				}
+		# 				add_to_variable = { GER_num_of_occupied_states_level = 1 }
+		# 				add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
+		# 			}
+		# 		}
+		# 		else_if = {
+		# 			limit = { #Advance to Level 4 Occupied States
+		# 				GER_occupied_states_level_4 = yes
+		# 			}
+		# 			if = {
+		# 				limit = {
+		# 					check_variable = { GER_num_of_occupied_states_level < 4 }
+		# 				}
+		# 				add_to_variable = { GER_num_of_occupied_states_level = 1 }
+		# 				add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
+		# 			}
+		# 		}
+		# 		else_if = {
+		# 			limit = { #Much wow, so large empire, plz advance to Level 5 Occupied States
+		# 				GER_occupied_states_level_5 = yes
+		# 			}
+		# 			if = {
+		# 				limit = {
+		# 					check_variable = { GER_num_of_occupied_states_level < 5 }
+		# 				}
+		# 				add_to_variable = { GER_num_of_occupied_states_level = 1 }
+		# 				add_to_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Increase monthly CG change
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# effect = {
+		# 	if = {
+		# 		limit = {
+		# 			FROM = { #Old Controller
+		# 				original_tag = GER
+		# 				OR = {
+		# 					has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+		# 					has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+		# 				}
+		# 				FROM.FROM = {
+		# 					NOT = {
+		# 						is_core_of = PREV
+		# 					}
+		# 				}
+		# 			}
+		# 		}
+		# 		FROM = { 
+		# 			subtract_from_variable = { GER_num_of_occupied_states = 1 }
+		# 			if = {
+		# 				limit = { #no wow, so smol empire, get outta here and return to level 0
+		# 					GER_occupied_states_level_0 = yes
+		# 				}
+		# 				if = {
+		# 					limit = {
+		# 						check_variable = { GER_num_of_occupied_states_level > 0 }
+		# 					}
+		# 					set_variable = { GER_num_of_occupied_states_level = 0 }
+		# 					subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states }
+		# 				}
+		# 			}
+		# 			else_if = {
+		# 				limit = { #Return to Level 1 Occupied States
+		# 					GER_occupied_states_level_1 = yes
+		# 				}
+		# 				if = {
+		# 					limit = {
+		# 						check_variable = { GER_num_of_occupied_states_level > 1 }
+		# 					}
+		# 					set_variable = { GER_num_of_occupied_states_level = 1 }
+		# 					subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
+		# 				}
+		# 			}
+		# 			else_if = {
+		# 				limit = { #Return to Level 2 Occupied States
+		# 					GER_occupied_states_level_2 = yes						
+		# 				}
+		# 				if = {
+		# 					limit = {
+		# 						check_variable = { GER_num_of_occupied_states_level > 2 }
+		# 					}
+		# 					set_variable = { GER_num_of_occupied_states_level = 2 }
+		# 					subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
+		# 				}
+		# 			}
+		# 			else_if = {
+		# 				limit = { #Return to Level 3 Occupied States
+		# 					GER_occupied_states_level_3 = yes
+		# 				}
+		# 				if = {
+		# 					limit = {
+		# 						check_variable = { GER_num_of_occupied_states_level >3 }
+		# 					}
+		# 					set_variable = { GER_num_of_occupied_states_level = 3 }
+		# 					subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
+		# 				}
+		# 			}
+		# 			else_if = {
+		# 				limit = { #Return to Level 4 Occupied States
+		# 					GER_occupied_states_level_4 = yes
+		# 				}
+		# 				if = {
+		# 					limit = {
+		# 						check_variable = { GER_num_of_occupied_states_level > 4 }
+		# 					}
+		# 					set_variable = { GER_num_of_occupied_states_level = 4 }
+		# 					subtract_from_variable = {	GER_monthly_consumer_goods_increase = GER_change_monthly_CG_occupied_states } #Reduce monthly CG change
+		# 				}
+		# 			}
+		# 		}
+		# 	}
+		# }
 		#ROOT is new controller #FROM is old controller #FROM.FROM is state ID
 		#Modify Colonial Powers
 		effect = {

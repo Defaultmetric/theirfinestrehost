@@ -97,6 +97,10 @@ country_event = { #MEFO Bills have been cancelled
 		#	}
 		#}
 		add_to_variable = {
+			GER_monthly_consumer_goods_increase = 0.005
+			tooltip = declaration_GER_mnthly_CG_tt
+		}
+		add_to_variable = {
 			GER_mefo_bills_civilian_intel_to_others = 0.25
 			tooltip = civilian_intel_to_others_tt
 		}
@@ -117,20 +121,6 @@ country_event = { #MEFO Bills have been cancelled
 
 		custom_effect_tooltip = GER_unlock_seize_gold_reserves_tt	
 		
-		custom_effect_tooltip = generic_skip_one_line_tt
-
-		effect_tooltip = {
-			retire_character = GER_hjalmar_schacht
-			show_ideas_tooltip = hjalmar_schacht
-		}
-	}
-	option = { #Stop rearmaming and receive Recovering Economy or Wirtschaftswunder
-		name = germany_mefo_bills.1.b
-		ai_chance = {
-			base = 0
-		}
-		GER_stop_rearmament = yes
-
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		effect_tooltip = {

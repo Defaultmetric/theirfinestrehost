@@ -130,7 +130,12 @@ NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 				-- trait slot for 0 le
 }
 
 
-NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 3.5				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
+NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.5				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
+NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4			--Powered factory speed multiplier.
+NDefines.NProduction.POWERED_FACTORY_SPEED = 4.5					--Powered factory speed multiplier.
+NDefines.NProduction.BASE_FACTORY_SPEED = 3.5 					-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3		--Powered factory speed multiplier.
+NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 2.5				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
 NDefines.NResistance.GARRISON_STR_POW_EQUIPMENT = 1.5	--Scales impact of euqipment deficiency by raising that deficiency to the number here. Formula: efficiency = 1.0 - equipment_deficiency^GARRISON_STR_POW_EQUIPMENT
 
 NDefines.NDoctrines.BASE_MASTERY_GAIN_TARGET_MANPOWER = 10000.0           -- Beyond this amount of manpower contributing to mastery, mastery gain will start having diminishing returns (see doctrines documentation)

@@ -182,14 +182,6 @@ armored_infantry_support = {
 
     # EFFECTS
     enable_tactic = tactic_blitz
-    effect = {
-        add_tech_bonus = {
-            bonus = 0.75
-            uses = 1
-            category = cat_heavy_armor
-            name = SUBDOCTRINE_ARMORED_INFANTRY_SUPPORT
-        }
-    }
 
     #TODO jack look if you can make a script effect for production bonuses
 
@@ -221,7 +213,7 @@ armored_infantry_support = {
             armored_maintenance = {
                 battalion_mult = {
                     category = category_all_armor
-                    max_strength = 0.05
+                    max_strength = 0.1
                     add = yes
                 }
             }
@@ -288,9 +280,6 @@ streamlined_deployment = {
         mechanized_wave = {
             mechanized = {
                 max_organisation = 5
-                default_morale = 0.1
-            }
-            category_all_armor = {
                 default_morale = 0.05
             }
         }
@@ -378,11 +367,9 @@ mobile_defense = {
         advance_under_fire = {
             light_armor = {
                 breakthrough = 0.1
-                default_morale = 0.2
             }
             medium_armor = {
                 breakthrough = 0.1
-                default_morale = 0.1
             }
         }
         attached_support = {
@@ -415,12 +402,11 @@ mobile_defense = {
         tank_on_tank_engagement = {
             category_all_armor = {
                 hard_attack = 0.05
-                soft_attack = 0.05
+                soft_attack = 0.075
                 ap_attack = 0.05
             }
             category_tanks= {
                 max_organisation = 4
-                default_morale = 0.05
             }
         }    
     }

@@ -27,10 +27,6 @@ NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NOT_FACTION = 0
 NDefines.NProduction.LICENSE_EQUIPMENT_UPGRADE_XP_FACTOR = 1.0
 NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NO_LICENSE = 0
 NDefines.NProduction.CONVERSION_SPEED_BONUS = 0
-NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 5.0
-NDefines.NProduction.EQUIPMENT_MODULE_REPLACE_XP_COST = 2.0				-- XP cost for replacing one equipment module with an unrelated module when creating an equipment variant.
-NDefines.NProduction.EQUIPMENT_MODULE_CONVERT_XP_COST = 1.0				-- XP cost for converting one equipment module to a related module when creating an equipment variant.
-NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 1.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.1 -- 0.05	-- The minimum number of factories we have to put on consumer goods, in percent. (Vanilla is 0.1)
 
 NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 0					-- XP cost for adding a new equipment module in an empty slot when creating an equipment variant.
@@ -59,10 +55,10 @@ NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.10
 
 NDefines.NIndustrialOrganisation.ASSIGN_DESIGN_TEAM_PP_COST_PER_DAY = 0.0
 NDefines.NIndustrialOrganisation.FUNDS_FOR_RESEARCH_COMPLETION_PER_RESEARCH_COST = 750     	-- Funds added to MIO when the Design Team has completed a research, multiplied by research_cost in technology template (was: 500, +50%)
-NDefines.NIndustrialOrganisation.FUNDS_FROM_MANUFACTURER_PER_IC_PER_DAY = 0.3				-- Funds added to MIO when a manufacturer is attached to a production line. Added every day proportional to IC produced. (was: 0.2, +50%)
-NDefines.NIndustrialOrganisation.MAX_FUNDS_FROM_MANUFACTURER_PER_DAY = 300					-- Max funds generated per manufacturer per day. Set to 0 for no Maximum. (was: 200, +50%)
+NDefines.NIndustrialOrganisation.FUNDS_FROM_MANUFACTURER_PER_IC_PER_DAY = 0.2				-- Funds added to MIO when a manufacturer is attached to a production line. Added every day proportional to IC produced. (was: 0.2, +50%)
+NDefines.NIndustrialOrganisation.MAX_FUNDS_FROM_MANUFACTURER_PER_DAY = 200					-- Max funds generated per manufacturer per day. Set to 0 for no Maximum. (was: 200, +50%)
 
-NDefines.NMilitary.RELIABILTY_RECOVERY = 0.1
+NDefines.NMilitary.RELIABILTY_RECOVERY = 0.4
 --NDefines.NMilitary.ATTRITION_EQUIPMENT_LOSS_CHANCE = 0.01
 NDefines.NMilitary.REINFORCE_CHANCE = 0.02                 	   -- base chance to join combat from back line when empty
 NDefines.NMilitary.TRAINING_ATTRITION = 0.00

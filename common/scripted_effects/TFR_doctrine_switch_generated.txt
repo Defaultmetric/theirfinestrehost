@@ -895,10 +895,6 @@ tfr_save_land_doctrines = {
         limit = { has_doctrine = expeditionary_warfare }
         set_variable = { tfr_saved_sub_operations = 8 }
     }
-    else_if = {
-        limit = { has_doctrine = dispersed_operations }
-        set_variable = { tfr_saved_sub_operations = 9 }
-    }
     tfr_save_operations_mastery = yes
     set_variable = { tfr_saved_counter_exists_operations = 0 }
     if = { limit = { has_variable = operations_milestone_var }
@@ -1067,10 +1063,6 @@ tfr_restore_land_doctrines = {
     else_if = {
         limit = { check_variable = { tfr_saved_sub_operations = 8 } }
         set_sub_doctrine = { sub_doctrine = expeditionary_warfare folder = land track = 3 }
-    }
-    else_if = {
-        limit = { check_variable = { tfr_saved_sub_operations = 9 } }
-        set_sub_doctrine = { sub_doctrine = dispersed_operations folder = land track = 3 }
     }
     tfr_restore_operations_mastery = yes
     clear_variable = tfr_saved_sub_operations

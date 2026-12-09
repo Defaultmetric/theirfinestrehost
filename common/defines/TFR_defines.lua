@@ -91,11 +91,12 @@ NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.25   -- effect on defense d
 NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR = 1.88	-- Balancing value to convert equipment stat anti_air_attack to the damage reduction modifier apply to incoming air attacks against units with AA.
 NDefines.NAir.ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR = 0.5	-- DO NOT LET THE CIS B1 BATTLE DROIDS TOUCH THIS Maximum damage reduction factor applied to incoming air attacks against units with AA.
 NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.030    -- global damage modifier
-NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.030    -- air global damage modifier
+NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.025    -- air global damage modifier
 NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 2 -- max 2 CAS per combat width (2/w)
 NDefines.NMilitary.LAND_COMBAT_STR_DAMAGE_MODIFIER = 0.046        -- global damage modifier... but some equipment is returned at end of battles see : EQUIPMENT_COMBAT_LOSS_FACTOR
-NDefines.NMilitary.LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.045        -- global damage modifier
-NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.05                -- how much stackign penalty per division
+NDefines.NMilitary.LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.048        -- global damage modifier
+NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.075                -- how much stackign penalty per division
+NDefines.NMilitary.EQUIPMENT_COMBAT_LOSS_FACTOR = 0.32
 NDefines.NMilitary.PIERCING_THRESHOLDS = {					-- Our piercing / their armor must be this value to deal damage fraction equal to the index in the array below [higher number = higher penetration]. If armor is 0, 1.00 will be returned.
 	1.00,
 	0.9,
@@ -126,10 +127,10 @@ NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 				-- trait slot for 0 le
 }
 
 
-NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.5				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
+NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 3				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4			--Powered factory speed multiplier.
-NDefines.NProduction.POWERED_FACTORY_SPEED = 4.5					--Powered factory speed multiplier.
-NDefines.NProduction.BASE_FACTORY_SPEED = 3.5 					-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
+NDefines.NProduction.POWERED_FACTORY_SPEED = 5					--Powered factory speed multiplier.
+NDefines.NProduction.BASE_FACTORY_SPEED = 4					-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
 NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3		--Powered factory speed multiplier.
 NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 2.5				-- Base factory speed multiplier (how much hoi3 style IC each factory gives).
 NDefines.NResistance.GARRISON_STR_POW_EQUIPMENT = 1.5	--Scales impact of euqipment deficiency by raising that deficiency to the number here. Formula: efficiency = 1.0 - equipment_deficiency^GARRISON_STR_POW_EQUIPMENT

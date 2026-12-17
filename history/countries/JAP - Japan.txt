@@ -580,6 +580,7 @@ IF = {
 		iw_small_airframe = 1
 		iw_medium_airframe = 1
 		basic_small_airframe = 1
+		basic_medium_airframe = 1
 		air_torpedoe_1 = 1
 		bba_early_transport_plane = 1
 	}
@@ -1216,22 +1217,21 @@ IF = {
 
 	create_equipment_variant = {
 		name = "Ki-2"
-		type = small_plane_cas_airframe_0
+		type = small_plane_cas_airframe_1
 		modules = {
 			fixed_main_weapon_slot = small_bomb_bay
-			engine_type_slot = engine_1_2x
-			special_type_slot_1 = lmg_defense_turret
+			engine_type_slot = engine_2_1x
 		}
 		icon = "GFX_JAP_CAS1_medium"
 	}
 
 	create_equipment_variant = {
 		name = "Ki-1"
-		type = medium_plane_airframe_0
+		type = medium_plane_airframe_1
 		modules = {
 			fixed_main_weapon_slot = medium_bomb_bay
-			engine_type_slot = engine_1_2x
-			special_type_slot_1 = lmg_defense_turret
+			fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+			engine_type_slot = engine_2_2x
 		}
 	}
 
@@ -2330,7 +2330,7 @@ if = {
 	limit = { has_dlc = "By Blood Alone" }
 	add_equipment_to_stockpile = { type = small_plane_airframe_0 amount = 216 producer = JAP variant_name = "Ki-10" }
 	add_equipment_to_stockpile = { type = small_plane_cas_airframe_0 amount = 54 producer = JAP variant_name = "Ki-2" }
-	add_equipment_to_stockpile = { type = medium_plane_airframe_0 amount = 54 producer = JAP variant_name = "Ki-1" }
+	add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 400 producer = JAP variant_name = "Ki-1" }
 	add_equipment_to_stockpile = { type = small_plane_cas_airframe_0 amount = 108 producer = JAP variant_name = "Ki-3" }
 	add_equipment_to_stockpile = { type = cv_small_plane_cas_airframe_0 amount = 165 producer = JAP variant_name = "Aichi D1A2" }
 	add_equipment_to_stockpile = { type = cv_small_plane_airframe_0 amount = 121 producer = JAP variant_name = "A4N" }

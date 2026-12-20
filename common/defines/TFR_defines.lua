@@ -155,6 +155,54 @@ NDefines.NNavy.MISSION_FUEL_COSTS = {  -- fuel cost for each mission
 	1.0, -- NAVAL_INVASION_SUPPORT (does not cost fuel at base, only costs while doing bombardment and escorting units)
 }
 
+-- 1. FLEET RETREAT & DISENGAGEMENT MECHANICS
+NDefines.NNavy.RETREAT_SPEED_OUT_OF_COMBAT_MULT = 1.5       -- Vanilla: 1.0 | Fast ships disengage rapidly once retreat is ordered.
+NDefines.NNavy.RETREAT_SPEED_IN_COMBAT_MULT = 1.0            -- Vanilla: 1.0 | Slow or crippled ships get caught by faster pursuit forces during retreat.
+NDefines.NNavy.CHANCE_TO_ESCAPEING_SPEED_MULT = 2.5          -- Vanilla: 1.0 | Increases the weight of speed in escaping targeted gunfire.
+NDefines.NNavy.COMBAT_RETREAT_DECISION_CHANCE = 0.2          -- Vanilla: 0.2 | Kept at vanilla so fleets rely on manual player orders rather than premature auto-retreats.
+
+-- 2. DEATHSTACK PENALTIES & POSITIONING
+NDefines.NNavy.POSITIONING_PENALTY_FOR_CHAOS = 0.75          -- Vanilla: 0.20 | Severe penalty for oversized, disorganized deathstacks in combat.
+NDefines.NNavy.POSITIONING_MAX_OUTNUMBERED_PENALTY = 0.95    -- Vanilla: 0.35 | Massive firepower and evasion drops when heavily outnumbering an opponent in tight sea zones.
+NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SPEED = 0.40 -- Vanilla: 0.20 | Faster fleets maintain much higher positioning control.
+
+-- 3. NAVAL AVIATION & LAND-BASED AIR REBALANCE
+-- Carrier Naval Bombers (BUFFED)
+NDefines.NNavy.CARRIER_HOURLY_TORPEDO_SORTIES = 0.3          -- Vanilla: 0.2  | Carrier strike groups hit faster and harder in active engagements.
+NDefines.NNavy.CARRIER_HOURLY_BOMB_SORTIES = 0.4             -- Vanilla: 0.4  | High sortie rates for carrier dive bombers during strike windows.
+
+-- Land-Based Naval Bombers (NERFED)
+NDefines.NAir.NAVAL_MIN_TOPEDO_TARGETING_PERCENT = 0.2     -- Vanilla: 0.20 | Requires higher target acquisition in open ocean.
+NDefines.NAir.NAV_AIR_COMBAT_PASSES_PER_DAY = 3              -- Vanilla: 4    | Reduces hourly strikes from land-based air to model range and coordination limits.
+NDefines.NAir.NAVAL_STRIKE_DAMAGE_MULT = 0.7                -- Vanilla: 1.00 | Reduces raw damage per bomb/torpedo hit from land-based strikes.
+
+-- 4. GUNNERY & ARMOR PENETRATION REBALANCE
+NDefines.NNavy.HEAVY_GUN_DAMAGE_MULT = 1.6                   -- Vanilla: 1.0  | Heavy shells obliterate unarmored screen hulls when they score a hit.
+NDefines.NNavy.LIGHT_GUN_DAMAGE_MULT = 0.5                   -- Vanilla: 1.0  | Light guns do reduced structural chip damage overall.
+NDefines.NNavy.ARMOR_PENETRATION_DAMAGE_MUTL = 1.0           -- Vanilla: 1.0  | Full damage when armor is penetrated.
+NDefines.NNavy.NON_PENETRATION_DAMAGE_MUTL = 0.02            -- Vanilla: 0.10 | Non-penetrating light gun fire is effectively useless against heavy capital armor.
+
+-- 5. TORPEDO ACCURACY & HISTORICAL LETHALITY
+NDefines.NNavy.CHANCE_TO_HIT_TORPEDO_MULT = 0.75               -- Vanilla: 1.0  | 25% base reduction in torpedo accuracy to model WW2 unguided hit rates.
+NDefines.NNavy.TORPEDO_HIT_CHANCE_HIT_PROFILE_MULT = 1.0       -- Vanilla: 1.0  | Makes target speed and size matter more; nimble screens dodge torpedoes easily, while slow capitals get hit.
+NDefines.NNavy.TORPEDO_CRITICAL_CHANCE_MULT = 1.0            -- Vanilla: 1.0  | Boosts critical strike chance so torpedo hits deal historically devastating keel/flooding damage.
+
+-- 6. EXTENDED COMBAT DURATION & MP INDUSTRY PRESERVATION
+NDefines.NNavy.COMBAT_DAMAGE_MULT = 0.01                     -- Vanilla: 0.06 | Severely drops raw HP/Org damage per tick, making battles drag out over days instead of hours.
+NDefines.NNavy.COMBAT_BASE_HIT_CHANCE = 0.010                -- Vanilla: 0.10 | Makes guns miss significantly more often, giving players a wide window to react and micro retreats.
+NDefines.NNavy.REPAIR_SPEED_MULT = 1.0                       -- Vanilla: 1.0  | Faster dockyard repairs so damaged fleets get back into action quicker in MP.
+
+-- Removes vision, detection, and combat accuracy debuffs caused by bad weather
+NDefines.NNavy.WEATHER_CARRIER_STRIKE_PENALTY = 0.0          -- Vanilla: 0.50 | Carrier planes launch at 100% capacity regardless of storm/rain severity.
+NDefines.NNavy.WEATHER_HIT_CHANCE_MULT = 1.0                 -- Vanilla: varies | Prevents storms and poor visibility from reducing surface gunnery accuracy.
+NDefines.NNavy.WEATHER_POSITIONING_PENALTY = 0.0             -- Vanilla: varies | Prevents ocean turbulence and bad weather from messing up fleet positioning.
+
+-- convoy stat tweaks since other stuff nukes convoy raiding
+NDefines.NNavy.CONVOY_HIT_PROFILE = 600
+NDefines.NNavy.CONVOY_DEFENSE_MAX_CONVOY_TO_SHIP_RATIO = 1.0
+NDefines.NNavy.CONVOY_EFFICIENCY_LOSS_MODIFIER = 1.0
+NDefines.NNavy.CONVOY_LOSS_HISTORY_TIMEOUT_MONTHS = 24
+
 --agency
 
 NDefines.NCountry.SURRENDER_LIMIT_REDUCTION_PER_COLLABORATION = 0.25 --each percent of collaboration will lower surrender limit by this percentage

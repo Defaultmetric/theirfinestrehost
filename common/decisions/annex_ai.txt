@@ -427,6 +427,37 @@ AI_annex = {
         }
     }
 
+    AST_annex_BRA = {
+        icon = generic_industry
+
+        fire_only_once = yes
+
+        available = {
+            date > 1938.12.31
+            country_exists = BRA
+            original_tag = AST
+            BRA = { has_capitulated = no }
+            BRA = { is_ai = yes }
+        }
+        visible = {
+            original_tag = AST
+            BRA = { is_ai = yes }
+            country_exists = BRA
+        }
+        cost = 0
+
+        complete_effect = {
+            annex_country = { target = BRA transfer_troops = yes }
+            every_state = {
+                limit = {
+                    is_core_of = BRA
+                    is_controlled_by = USA
+                }
+                add_core_of = AST
+            }
+        }
+    }
+
     ENG_annex_CAN = {
         allowed = { always = no }	# TFR_ENG_REWORK v2: the United Kingdom annexes nothing (contract 3.5)
         icon = generic_industry

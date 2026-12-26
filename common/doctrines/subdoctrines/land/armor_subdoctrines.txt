@@ -35,7 +35,7 @@ armored_spearhead = {
         #1
             category_tanks= {
                 max_organisation = 5
-                default_morale = 0.08
+                default_morale = 0.05
             }
         }
         armored_breakthrough_exploits = {
@@ -51,6 +51,7 @@ armored_spearhead = {
                 max_organisation = 7
             }
             light_armor = {
+                default_morale = 0.1
                 max_organisation = 3
             }
         }
@@ -63,7 +64,7 @@ armored_spearhead = {
         assault_detachments = {
         #5
             armored_car = {
-                default_morale = 0.1
+                default_morale = 0.2
                 max_organisation = 3
                 breakthrough = 0.2
             }
@@ -114,7 +115,7 @@ armored_spearhead_no_lar = {
         #1
             category_tanks= {
                 max_organisation = 2
-                default_morale = 0.08
+                default_morale = 0.05
             }
         }
         armored_breakthrough_exploits = {
@@ -130,6 +131,7 @@ armored_spearhead_no_lar = {
             }
 
             light_armor = {
+                default_morale = 0.1
                 max_organisation = 3
             }
         }
@@ -180,6 +182,14 @@ armored_infantry_support = {
 
     # EFFECTS
     enable_tactic = tactic_blitz
+    effect = {
+        add_tech_bonus = {
+            bonus = 0.75
+            uses = 1
+            category = cat_heavy_armor
+            name = SUBDOCTRINE_ARMORED_INFANTRY_SUPPORT
+        }
+    }
 
     #TODO jack look if you can make a script effect for production bonuses
 
@@ -197,14 +207,13 @@ armored_infantry_support = {
         #2
             medium_armor = {
                 max_organisation = 8
-                default_morale = 0.04
             }
             heavy_armor = {
                 max_organisation = 8
-                default_morale = 0.04
             }
             category_tank_destroyer_regimental_support = {			
                 max_organisation = 5
+				hard_attack = 0.05
 			}
         }
         maintenance_routines = {
@@ -282,19 +291,19 @@ streamlined_deployment = {
                 default_morale = 0.1
             }
             category_all_armor = {
-                default_morale = 0.06
+                default_morale = 0.05
             }
         }
         tank_desant = {
             armored_signal = {
                 battalion_mult = {
-                    category = category_light_infantry
+                    category = category_all_infantry
                     maximum_speed = 0.05
                 }
             }
             light_tank_recon = {
                 battalion_mult = {
-                    category = category_light_infantry
+                    category = category_all_infantry
                     maximum_speed = 0.05
                 }
             }
@@ -369,11 +378,11 @@ mobile_defense = {
         advance_under_fire = {
             light_armor = {
                 breakthrough = 0.1
-                default_morale = 0.04
+                default_morale = 0.2
             }
             medium_armor = {
                 breakthrough = 0.1
-                default_morale = 0.04
+                default_morale = 0.1
             }
         }
         attached_support = {
@@ -399,6 +408,7 @@ mobile_defense = {
             category_tank_destroyer_regimental_support = {			
                 max_organisation = 5
                 hard_attack = 0.05
+				ap_attack = 0.075
 			}
 
         }
@@ -506,13 +516,13 @@ armored_cavalry = {
             armored_car = {
                 max_organisation = 5
                 soft_attack = 0.05
-                default_morale = 0.15
+                default_morale = 0.2
             }
             light_armor = {
                 max_organisation = 5
                 soft_attack = 0.05
                 hard_attack = 0.05
-                default_morale = 0.1
+                default_morale = 0.15
             }
             mechanized = {
                 max_organisation = 5
@@ -679,7 +689,7 @@ tank_destroyer_force = {
         redeployment_priority = {
             category_tank_destroyers = {
                 supply_consumption = -0.02
-                default_morale = 0.6
+                default_morale = 0.1
             }
         }
 

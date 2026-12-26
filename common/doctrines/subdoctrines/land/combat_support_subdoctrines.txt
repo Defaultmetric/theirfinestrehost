@@ -81,10 +81,10 @@ fire_concentration = {
                 hard_attack = 0.05
             }
             artillery_brigade = {
-                soft_attack = 0.075
+                soft_attack = 0.05
             }
             rocket_artillery_brigade = {
-                soft_attack = 0.075
+                soft_attack = 0.05
             }
         }
     }
@@ -119,29 +119,23 @@ anti_tank_frontline = {
     rewards = {
         pakfront = {
         #1
-			anti_tank_brigade = {
+            anti_tank_brigade = {
+                defense = 0.2
                 ap_attack = 0.1
-			}
-            anti_tank = {
-                ap_attack = 0.1
+                soft_attack = 0.1
             }
-            anti_tank_battery = {
-                ap_attack = 0.1			
-			}
         }
         emplacement_rotation = {
         #2
             anti_tank_brigade = {
-                defense = 0.1
-                max_organisation = 8
+                max_organisation = 10
             }
         }
         weakpoint_studies = {
         #3
             anti_tank_brigade = {
                 ap_attack = 0.1
-                hard_attack = 0.1
-                soft_attack = 0.2
+                hard_attack = 0.05
             }
         }
         offensive_deployments = {
@@ -154,7 +148,7 @@ anti_tank_frontline = {
         assault_anti_tank = {
         #5
             mot_anti_tank_brigade = {
-                soft_attack = 0.2
+                soft_attack = 0.1
                 hard_attack = 0.1
             }
         }
@@ -188,6 +182,14 @@ flying_batteries = {
     }
 
      # EFFECTS
+     effect = {
+        add_tech_bonus = {
+            bonus = 0.5
+            uses = 1
+            category = rocketry
+            name = SUBDOCTRINE_FLYING_BATTERIES
+        }
+    }
 
     category_line_artillery = {
         soft_attack = 0.05
@@ -274,9 +276,14 @@ air_cavalry = {
     ai_will_do = { base = 0 }
 
      # EFFECTS
-     category_helicopter_support_companies = {
-        max_organisation = 5
-     }
+    effect = {
+        add_tech_bonus = {
+            bonus = 0.5
+            uses = 2
+            category = helicopter_tech
+            name = SUBDOCTRINE_AIR_CAVALRY
+        }
+    }
 
      rewards = {
         airborne_observers = { 
@@ -366,19 +373,19 @@ mobile_recon_and_assault = {
     }
     
     light_tank_recon = {
-        battalion_mult = {
-            category = category_all_armor
-            max_organisation = 3
-            add = yes
+                battalion_mult = {
+                    category = category_all_armor
+                    max_organisation = 2
+                    add = yes
         }
     }
 
     armored_car_recon = {
         battalion_mult = {
-            category = category_all_armor
-            max_organisation = 3
-            add = yes
-        }
+                    category = category_all_armor
+                    max_organisation = 2
+                    add = yes
+    } 
     }  
 
 
@@ -431,10 +438,10 @@ mobile_recon_and_assault = {
                 breakthrough = 0.1
             }
             category_tank_destroyer_regimental_support = {
-                breakthrough = 0.05			
+                breakthrough = 0.1			
 			}
 			category_self_propelled_anti_air_regimental_support = {
-                breakthrough = 0.05		
+                breakthrough = 0.1		
 			}
         }
     }
@@ -623,15 +630,15 @@ self_propelled_support = {
         shoot_and_scoot = {
             category_self_propelled_artillery = {
                 max_organisation = 10
-                default_morale = 0.1
+                default_morale = 0.15
             }
             category_self_propelled_anti_air = {
                 max_organisation = 10
-                default_morale = 0.1
+                default_morale = 0.15
             }
             category_tank_destroyers = {
                 max_organisation = 10
-                default_morale = 0.1
+                default_morale = 0.15
             }
         }
 
@@ -659,7 +666,7 @@ siege_artillery = {
         battalion_mult = {
             category = category_army
             soft_attack = 0.05
-            defense = 0.05
+            defense = 0.1
         }
     }
 
@@ -788,11 +795,6 @@ field_engineering = {
     }
 
     engineer = {
-        battalion_mult = {
-            category = category_line_artillery
-            entrenchment = 0.2
-            add = yes
-        }
         river = {
             movement = 0.2
         }

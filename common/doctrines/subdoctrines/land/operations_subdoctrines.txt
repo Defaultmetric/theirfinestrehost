@@ -55,7 +55,7 @@ mission_type_tactics = {
         #3           
             land_reinforce_rate = 0.02
             category_all_armor = {
-                maximum_speed = 0.05
+                maximum_speed = 0.1
             }
             
         }
@@ -73,7 +73,13 @@ mission_type_tactics = {
         }
         control_zone_responsibilities = {
         #5
-            coordination_bonus = 0.1
+        
+            category_all_infantry = {
+                default_morale = 0.2
+            }
+            category_tanks = {
+                default_morale = 0.1
+            }
 
         }
     }
@@ -104,7 +110,9 @@ last_stand = {
 
         pocket_consolidation = {
         #2
-            army_core_defence_factor = 0.05
+            category_all_infantry = {
+                defense = 0.05
+            }
         }
         digging_in = {
         #3
@@ -119,7 +127,9 @@ last_stand = {
         }
         breaking_out = {
         #5
-            army_core_attack_factor = 0.05
+            category_army = {
+                soft_attack = 0.05
+            }
             category_regimental_support_artillery = {
 				max_organisation = 3
 			}
@@ -172,7 +182,7 @@ infiltration_tactics = {
         }
         nightly_assaults = {
         #2
-            land_night_attack = 0.25
+            land_night_attack = 0.15
         }
         self_sustaining_infiltration_units = {
         #3
@@ -181,8 +191,8 @@ infiltration_tactics = {
             category_tanks = {
                 max_organisation = 2
             }
-            category_all_infantry = {
-                default_morale = 0.6
+            category_all_armor = {
+                default_morale = 0.1
             }
         }
         terrain_and_situation_assessment = {
@@ -190,7 +200,7 @@ infiltration_tactics = {
             
             recon = {
                 battalion_mult = {
-                    category = category_all_infantry
+                    category = category_light_infantry
                     soft_attack = 0.05
                 }
                 battalion_mult = {
@@ -201,7 +211,7 @@ infiltration_tactics = {
             }
             mot_recon = {
                 battalion_mult = {
-                    category = category_all_infantry
+                    category = category_light_infantry
                     soft_attack = 0.05
                 }
                 battalion_mult = {
@@ -212,7 +222,7 @@ infiltration_tactics = {
             }
             light_tank_recon = {
                 battalion_mult = {
-                    category = category_all_infantry
+                    category = category_light_infantry
                     soft_attack = 0.05
                 }
                 battalion_mult = {
@@ -264,6 +274,9 @@ grand_assault = {
 
     # EFFECTS
     max_planning = 0.05
+    category_army = {
+        soft_attack = 0.05
+    }
 
     ai_will_do = { }
 
@@ -291,14 +304,15 @@ grand_assault = {
         }
         combined_arms_integration = {
         #3
-            army_bonus_air_superiority_factor = 0.05
+            army_bonus_air_superiority_factor = 0.05 
+            coordination_bonus = 0.05
             category_tanks = {
                 max_organisation = 4
             }
 
             anti_air_battery = {
                 max_organisation = 5	
-                air_attack = 0.05
+                air_attack = 0.1
             }
         }
         forward_command_posts = {
@@ -414,13 +428,13 @@ deep_battle = {
             org_loss_when_moving = -0.1
             category_vehicle_infantry = {
                 max_organisation = 8
-                default_morale = 0.08
+                default_morale = 0.1
             }
             category_tanks = {
                 max_organisation = 2
             }
             category_all_armor = {
-                default_morale = 0.08
+                default_morale = 0.1
             }
             mot_fire_support = {
                 max_organisation = 5
@@ -495,11 +509,11 @@ guerilla_war = {
     enable_tactic = tactic_guerrilla_tactics
     irregular_infantry = {
         soft_attack = 0.05
-        defense = 0.05
+        defense = 0.1
     }
     militia = {
         soft_attack = 0.05
-        defense = 0.05
+        defense = 0.1
     }
 
     rewards = {
@@ -525,6 +539,7 @@ guerilla_war = {
         #2
             army_intel_to_others = -10.0
             army_intel_factor = 0.05
+            war_support_factor = 0.1
             political_power_factor = 0.1
             mobilization_speed = 0.15
 
@@ -633,7 +648,7 @@ rapid_domination = {
 
                 battalion_mult = {
                     category = category_army
-                    default_morale = 0.05
+                    default_morale = 0.1
                     add = yes
                 }
             }
@@ -703,7 +718,11 @@ expeditionary_warfare = {
 
     # EFFECTS
     
-    naval_invasion_planning_bonus_speed = 0.2
+    category_marines_and_amphibious = {
+        amphibious = {
+            attack = 0.15
+        }
+    }
 
     ai_will_do = { }
 
@@ -721,6 +740,7 @@ expeditionary_warfare = {
         #2
             naval_invasion_prep_speed = 0.2
             naval_invasion_penalty = -0.15
+            naval_invasion_planning_bonus_speed = 0.2
             category_army = {
                 soft_attack = 0.1
             }
@@ -738,6 +758,92 @@ expeditionary_warfare = {
         withdrawal_protocols = {
         #5
             org_loss_when_moving = -0.2
+        }
+    }
+}
+
+dispersed_operations = {
+    track = operations
+    name = SUBDOCTRINE_DISPERSED_OPERATIONS
+    description = SUBDOCTRINE_DISPERSED_OPERATIONS_DESC
+    icon = GFX_doctrine_dispersed_operations_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+
+    }
+
+    visible = {
+        has_dlc = "Thunder at Our Gates"
+    }
+
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 40
+            original_tag = SOV
+        }
+    }
+
+    # EFFECTS
+    enemy_army_bonus_air_superiority_factor = -0.10
+    land_reinforce_rate = 0.03
+
+    rewards = {
+
+        camouflage_discipline = {
+        #1
+            enemy_army_bonus_air_superiority_factor = -0.15
+			logistics_company = {			
+				battalion_mult = {
+					category = category_all_infantry
+					entrenchment = 0.1
+					add = yes
+				}
+			}
+        }
+		
+        hardened_logistics = {
+        #2
+            logistics_company = {
+                max_organisation = 5
+            }
+			no_supply_grace = 24
+        }
+
+       local_air_defense = {
+        #3            
+            anti_air_battery = {
+                air_attack = 0.15
+            }
+            anti_air = {
+                air_attack = 0.15
+            }
+            category_self_propelled_anti_air_regimental_support = {
+                air_attack = 0.15
+            }
+        }
+		
+        scattered_formations = {
+        #4            
+			cas_damage_reduction = 0.1
+        }
+
+        independent_operations = {
+        #5
+            category_all_infantry = {	
+				initiative = 0.01
+                breakthrough = 0.1
+                max_organisation = 5
+            }
+			category_all_armor = {
+				initiative = 0.01
+                breakthrough = 0.1
+                max_organisation = 2
+			}
+			out_of_supply_factor = -0.15
         }
     }
 }

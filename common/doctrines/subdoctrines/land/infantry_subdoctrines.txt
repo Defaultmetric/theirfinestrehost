@@ -193,7 +193,7 @@ large_unit_tactics = {
         flexible_division_structures = {
         #2
            infantry = {
-                combat_width = -0.2
+                combat_width = -0.3
             }
         }
         unit_knowledge_sharing = {
@@ -205,12 +205,15 @@ large_unit_tactics = {
         large_front_offensive = {
         #4
             category_all_infantry = {
-                default_morale = 0.6
                 max_organisation = 10
             }
             fire_support = {
                 breakthrough = 0.1			
 			}
+            category_regimental_support_artillery = {
+                soft_attack = 0.05			
+			}
+            army_morale = 0.1
             
         }
         motorization_initiative = {
@@ -639,20 +642,19 @@ irregulars = {
         }
         partisan_regiments = {
             irregular_infantry = {
-                combat_width = -0.4
+                combat_width = -0.3
             }
             militia = {
-                combat_width = -0.4
-            }
-            category_light_infantry = {
-                defense = 0.1
+                combat_width = -0.3
             }
         }
 
         
         improvised_officer_groups = {
             category_light_infantry = {
-                max_organisation = 5
+                max_organisation = 10
+                soft_attack = 0.05
+                breakthrough = 0.1
             }
             
             
@@ -666,6 +668,15 @@ irregulars = {
             category_light_infantry = {
                 soft_attack = 0.05
             }
+
+            effect = {
+                add_tech_bonus = {
+                    bonus = 0.5
+                    uses = 2
+                    category = support_tech
+                    name = SUBDOCTRINE_IRREGULARS
+                }
+             }
         }
 
     }
